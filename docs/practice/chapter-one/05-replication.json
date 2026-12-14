@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "name": "05 · 兩條線代表有副本嗎",
+  "scenario": "custom",
+  "nodes": [
+    {
+      "id": "n0",
+      "name": "Client",
+      "kind": "client",
+      "x": -300,
+      "y": 0,
+      "capacity": 30000,
+      "latency": 1,
+      "hit": 80,
+      "buffer": 8000,
+      "factor": 1,
+      "limit": 3000,
+      "weighted": false,
+      "bypass": false,
+      "down": false
+    },
+    {
+      "id": "n1",
+      "name": "App Server",
+      "kind": "server",
+      "x": -50,
+      "y": 0,
+      "capacity": 1600,
+      "latency": 12,
+      "hit": 80,
+      "buffer": 8000,
+      "factor": 1,
+      "limit": 3000,
+      "weighted": false,
+      "bypass": false,
+      "down": false
+    },
+    {
+      "id": "n2",
+      "name": "SQL A",
+      "kind": "sql",
+      "x": 210,
+      "y": -118,
+      "capacity": 800,
+      "latency": 16,
+      "hit": 80,
+      "buffer": 8000,
+      "factor": 2,
+      "limit": 3000,
+      "weighted": false,
+      "bypass": false,
+      "down": false
+    },
+    {
+      "id": "n3",
+      "name": "SQL B",
+      "kind": "sql",
+      "x": 210,
+      "y": 118,
+      "capacity": 800,
+      "latency": 16,
+      "hit": 80,
+      "buffer": 8000,
+      "factor": 2,
+      "limit": 3000,
+      "weighted": false,
+      "bypass": false,
+      "down": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "n0",
+      "to": "n1",
+      "cut": false
+    },
+    {
+      "from": "n1",
+      "to": "n2",
+      "cut": false
+    },
+    {
+      "from": "n1",
+      "to": "n3",
+      "cut": false
+    }
+  ],
+  "traffic": {
+    "rps": 1000,
+    "users": 20000,
+    "read": 90,
+    "network": 4,
+    "pattern": "steady",
+    "surge": false,
+    "spike": false
+  }
+}

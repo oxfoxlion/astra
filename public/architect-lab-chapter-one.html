@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>從第一個書籤到百萬用戶 · 第一章 | Architect Lab</title>
+<style>:root{--ink:#122645;--blue:#2853dc;--muted:#4c6384;--ice:#edf4ff;--mint:#00715f;--line:#dbe4f3;--bar:66px;--display:"Avenir Next",Arial,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,Consolas,monospace;scroll-padding-top:calc(var(--bar) + 24px);color:var(--ink);font:16px/1.87 "Noto Sans TC",system-ui,"Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,figure{margin:0}
+a{color:var(--blue);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.paints{position:absolute;height:0;width:0}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}
+.bar,.wrap{max-width:1152px;margin:auto;padding-inline:36px}
+.bar,.logo,.launch,.ref,.file,.file a,.meta{display:flex;align-items:center}
+.bar{height:var(--bar)}
+.logo,.launch,.file a,.route a,nav a{text-decoration:none}
+.logo{font:bold 21px var(--display);letter-spacing:-.8px;color:var(--ink);gap:8px}
+.logo svg{width:30px}
+.label{border-left:1px solid var(--line);line-height:1.4;margin-left:20px;padding-left:20px;font-size:14px;color:var(--muted)}
+.launch,.file a{font-size:14px;font-weight:650;gap:9px;border-radius:9px;color:white;background:var(--blue);padding:7px 16px}
+.launch{margin-left:auto}
+.launch:hover,.file a:hover{background:var(--ink)}
+.jump{display:none}
+.wrap{display:grid;grid-template-columns:254px minmax(0,1fr);gap:clamp(44px,5vw,80px)}
+nav{position:sticky;top:calc(var(--bar) + 1px);height:calc(100dvh - var(--bar) - 1px);padding:32px 20px 36px 0;overflow:auto;scrollbar-width:thin;border-right:1px solid var(--line)}
+nav a{font-size:14px;display:flex;align-items:center;gap:14px;line-height:1.5;color:var(--ink);padding:7px 13px;border-radius:7px}
+nav a:first-child{font-weight:700}
+nav a b{color:var(--muted);font:500 13px var(--mono)}
+nav a:hover,nav a[aria-current]{color:var(--blue);background:var(--ice)}
+nav a[aria-current],nav a[aria-current] b{color:var(--blue);font-weight:750}
+nav h2{font-size:13px;letter-spacing:.04em;padding:19px 0 5px 13px;color:var(--muted)}
+main{max-width:748px;min-width:0}
+.cover{padding-top:46px}
+h1,h2,h3{font-family:var(--display);line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(32px,3.4vw,44px);letter-spacing:-.035em;margin-top:8px}
+.meta,.ref{gap:10px;font-size:14px;color:var(--muted);font-weight:550}
+.meta{color:var(--blue);font-weight:700}
+.meta i{background:currentColor;width:3px;height:3px;border-radius:100%}
+p,ol,ul{margin:12px 0 16px}
+p,li{overflow-wrap:break-word;text-wrap:pretty}
+.cover>p{color:var(--muted);font-size:17px}
+figure{margin:24px 0 18px;border:1px solid var(--line);border-radius:16px;background-color:#f5f9ff;background-image:radial-gradient(circle,#d2dff7 1px,transparent 1.3px);background-size:18px 18px;padding:26px 12px 14px}
+.route{display:flex;justify-content:space-around;position:relative}
+.route a{position:relative;isolation:isolate;display:flex;align-items:center;flex-direction:column;width:20%;color:var(--ink);font-size:14px;line-height:1.5;font-weight:650}
+.route a:not(:last-child):before{content:"";background:#87a5ec;position:absolute;height:2px;width:67%;left:64%;top:42%;z-index:-1}
+.route a:not(:last-child):after{content:"";position:absolute;top:42%;left:98%;margin-top:-3px;border:solid var(--blue);border-width:2px 2px 0 0;transform:rotate(45deg);width:6px;height:6px}
+.hardware{width:min(78%,94px);height:auto;transition:transform .18s ease-out}
+.route a:hover .hardware,.route a:focus-visible .hardware{transform:translateY(-5px)}
+.route a:hover{color:var(--blue)}
+.route a span{margin-top:7px}
+figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+.cover .help{font-size:15px;color:var(--ink);margin-bottom:10px}
+details{border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+summary{list-style:none;cursor:pointer;padding:11px 17px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--blue);font-weight:650;font-size:15px;border-radius:9px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font-size:19px;line-height:1}
+details[open] summary:after{content:"−"}
+summary:hover,details[open] summary{background:var(--ice)}
+.answer{padding:5px 20px 10px;font-size:15px}
+.answer strong{color:var(--mint)}
+.unit{margin:58px 0 0;border-top:2px solid var(--blue);padding-top:21px}
+.unit span{font-size:14px;color:var(--blue);font-weight:750}
+.unit h2{font-size:30px;margin-top:3px}
+.unit p{color:var(--muted);font-size:15px;margin-top:5px}
+article{padding-top:22px}
+article+article{margin-top:38px;border-top:1px solid var(--line);padding-top:34px}
+article h3{font-size:25px;display:flex;gap:12px;margin:12px 0 15px;align-items:baseline}
+h3 span{font:650 .86em var(--mono);color:var(--blue)}
+.ref{font-size:13px;flex-wrap:wrap;gap:5px 14px}
+.ref span{font-weight:650;color:var(--mint)}
+ol,ul{padding-left:1.45rem}
+li{padding-left:3px;margin-bottom:10px}
+li::marker{color:var(--blue);font-weight:700}
+.file{flex-wrap:wrap;gap:10px 14px;margin:20px 0}
+code{color:var(--muted);font:13px var(--mono);overflow-wrap:anywhere}
+.table{overflow:auto;margin:17px 0}
+table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{border-bottom:1px solid var(--line);padding:9px}
+th{color:var(--muted);background:var(--ice);white-space:nowrap}
+td:first-child{min-width:100px}
+td:nth-child(3){min-width:104px}
+#lesson-10 td{min-width:auto;white-space:nowrap}
+footer{margin:58px 0 44px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:14px}
+footer a{display:block;width:max-content;margin-top:16px}
+@media(max-width:920px){
+:root{--bar:104px}
+nav,.label{display:none}
+.wrap,.jump,.bar{max-width:786px;padding-inline:20px}
+.bar{height:59px}
+.wrap{display:block}
+.jump{display:flex;margin:auto;gap:10px;height:45px;align-items:center;padding-bottom:9px}
+.jump label{color:var(--muted);white-space:nowrap;font-size:13px}
+select{min-width:0;width:100%;border:0;background:var(--ice);color:var(--ink);border-radius:6px;font:600 14px var(--display);padding:7px 6px}
+.cover{padding-top:27px}
+}
+@media(max-width:560px){
+:root{font-size:15px}
+.wrap,.jump,.bar{padding-inline:16px}
+.logo{font-size:18px;gap:5px}.logo svg{width:25px}
+.launch{padding:6px 10px;font-size:13px;gap:6px}
+h1{font-size:clamp(23px,6.7vw,32px)}
+.cover>p{font-size:15px}
+figure{padding:16px 4px 13px;margin:17px 0}
+.route a{font-size:clamp(11px,3.1vw,14px)}
+figcaption{font-size:12px;margin-top:11px}
+.unit{margin-top:36px;padding-top:15px}
+.unit h2{font-size:23px}
+article h3{font-size:21px;gap:9px}
+article{padding-top:10px}
+summary{font-size:14px;padding:11px 13px}
+.answer{padding-inline:13px}
+td,th{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){.hardware{transition:none}.route a:hover .hardware,.route a:focus-visible .hardware{transform:none}}
+@media print{nav,header,.file{display:none}.wrap{display:block;padding:0}main{max-width:none}article{break-inside:avoid}footer a{display:none}.table{overflow:visible}}
+</style></head>
+<body id="top"><svg aria-hidden="true" class="paints"><defs><linearGradient id="blue0" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#98daff"></stop><stop offset="1" stop-color="#468aff"></stop></linearGradient><linearGradient id="blue1" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#2673f2"></stop><stop offset="1" stop-color="#1748c6"></stop></linearGradient><linearGradient id="blue2" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#183886"></stop><stop offset="1" stop-color="#102d72"></stop></linearGradient><linearGradient id="plum0" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#d3beff"></stop><stop offset="1" stop-color="#9963f9"></stop></linearGradient><linearGradient id="plum1" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#9b69ff"></stop><stop offset="1" stop-color="#6232d5"></stop></linearGradient><linearGradient id="plum2" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#5324bc"></stop><stop offset="1" stop-color="#421b9e"></stop></linearGradient><linearGradient id="aqua0" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#83f5dc"></stop><stop offset="1" stop-color="#13c29e"></stop></linearGradient><linearGradient id="aqua1" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#18c293"></stop><stop offset="1" stop-color="#00866f"></stop></linearGradient><linearGradient id="aqua2" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#067665"></stop><stop offset="1" stop-color="#005f53"></stop></linearGradient><linearGradient id="gold0" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#ffe7a2"></stop><stop offset="1" stop-color="#ffad31"></stop></linearGradient><linearGradient id="gold1" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#ffb334"></stop><stop offset="1" stop-color="#ed6b0b"></stop></linearGradient><linearGradient id="gold2" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#d05000"></stop><stop offset="1" stop-color="#b5410c"></stop></linearGradient><linearGradient id="ice0" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#ffffff"></stop><stop offset="1" stop-color="#f1f5ff"></stop></linearGradient><linearGradient id="ice1" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#ebf0fa"></stop><stop offset="1" stop-color="#bccbe0"></stop></linearGradient><linearGradient id="ice2" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#afc2dc"></stop><stop offset="1" stop-color="#829abf"></stop></linearGradient><linearGradient id="ink0" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#6889b9"></stop><stop offset="1" stop-color="#304363"></stop></linearGradient><linearGradient id="ink1" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#354e73"></stop><stop offset="1" stop-color="#162a4a"></stop></linearGradient><linearGradient id="ink2" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#1a3158"></stop><stop offset="1" stop-color="#081c3e"></stop></linearGradient><linearGradient id="pink0" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#ffc1d3"></stop><stop offset="1" stop-color="#fc7096"></stop></linearGradient><linearGradient id="pink1" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#ff709a"></stop><stop offset="1" stop-color="#ea3866"></stop></linearGradient><linearGradient id="pink2" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#c72458"></stop><stop offset="1" stop-color="#ad1240"></stop></linearGradient><linearGradient id="cylinder"><stop offset="0" stop-color="#7741d9"></stop><stop offset="0.25" stop-color="#a67dff"></stop><stop offset="0.5" stop-color="#8a52f6"></stop><stop offset="0.75" stop-color="#5d29c6"></stop><stop offset="1" stop-color="#8043f4"></stop></linearGradient><radialGradient id="shade"><stop stop-color="#253d7d" stop-opacity=".52"></stop><stop offset="1" stop-color="#163462" stop-opacity="0"></stop></radialGradient></defs></svg>
+<header><div class="bar"><a class="logo" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<path fill="#2853ec" d="M18 1 35 10 18 19 1 10zM1 15l17 9 17-9v6l-17 9L1 21z"/>
+<path fill="#1435b5" d="M1 15l17 9v6L1 21z"/><path fill="#6d97ff" d="M1 10l17-9v9l-8.5 4.5z"/>
+</svg>
+Architect Lab</a>
+<span class="label">系統設計實作講義</span>
+<a class="launch" target="_blank" rel="noopener" href="architect-lab.html">開啟模擬器 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+<div class="jump"><label for="jump">課程目錄</label><select id="jump" aria-label="前往課程"><option value="top">第一章　從零開始</option><option disabled>單元一　開始提供服務</option><option value="lesson-01">01　瀏覽器如何找到網站</option><option value="lesson-02">02　保存第一個書籤</option><option disabled>單元二　擴充與備援</option><option value="lesson-03">03　單機容量與瓶頸</option><option value="lesson-04">04　負載平衡與備援</option><option value="lesson-05">05　資料庫複寫</option><option disabled>單元三　快取、狀態與機房</option><option value="lesson-06">06　快取與回源</option><option value="lesson-07">07　CDN 與公開縮圖</option><option value="lesson-08">08　無狀態應用層</option><option value="lesson-09">09　跨區切換</option><option disabled>單元四　成長與維運</option><option value="lesson-10">10　佇列與背景工作</option><option value="lesson-11">11　故障診斷與維運</option><option value="lesson-12">12　資料庫分片</option><option value="lesson-13">13　分片鍵與熱點</option><option value="lesson-14">14　百萬帳號結業挑戰</option><option value="score">結業評分表與專案追問</option></select></div></header>
+<div class="wrap"><nav aria-label="課程目錄"><a href="#top">第一章　從零開始</a><h2>單元一　開始提供服務</h2><a href="#lesson-01"><b>01</b>瀏覽器如何找到網站</a><a href="#lesson-02"><b>02</b>保存第一個書籤</a><h2>單元二　擴充與備援</h2><a href="#lesson-03"><b>03</b>單機容量與瓶頸</a><a href="#lesson-04"><b>04</b>負載平衡與備援</a><a href="#lesson-05"><b>05</b>資料庫複寫</a><h2>單元三　快取、狀態與機房</h2><a href="#lesson-06"><b>06</b>快取與回源</a><a href="#lesson-07"><b>07</b>CDN 與公開縮圖</a><a href="#lesson-08"><b>08</b>無狀態應用層</a><a href="#lesson-09"><b>09</b>跨區切換</a><h2>單元四　成長與維運</h2><a href="#lesson-10"><b>10</b>佇列與背景工作</a><a href="#lesson-11"><b>11</b>故障診斷與維運</a><a href="#lesson-12"><b>12</b>資料庫分片</a><a href="#lesson-13"><b>13</b>分片鍵與熱點</a><a href="#lesson-14"><b>14</b>百萬帳號結業挑戰</a><h2>課後自評</h2><a href="#score">結業評分表與專案追問</a></nav>
+<main>
+<div class="cover"><div class="meta">第一章 <i></i> 4 個單元 <i></i> 14 課</div>
+<h1>從第一個書籤到百萬用戶</h1>
+<p>今天你要讓第一位使用者成功收藏一個網址。等到一百萬人註冊，這套服務還能在一台伺服器停機時照常運作嗎？</p>
+<figure><div class="route"><a href="#lesson-01" aria-label="用戶端，前往第 01 課"><svg class="hardware" aria-hidden="true" viewBox="8 0 124 124"><g transform="translate(0 1)"><path d="M17 36Q16 32 21 30L75 4Q80 2 82 7L94 64 31 96Z" fill="url(#ink0)"></path><g transform="matrix(1 -.49 .22 1 16 34)"><rect width="63" height="64" rx="4" fill="#142954"></rect><rect x="4" y="4" width="55" height="54" rx="2" fill="url(#blue1)"></rect><rect x="10" y="13" width="42" height="33" rx="3" fill="#fff" opacity=".96"></rect><path d="M10 20h42" stroke="#c6d9ff" stroke-width="2"></path><circle cx="14" cy="17" r="1" fill="#517bf3"></circle><circle cx="17" cy="17" r="1" fill="#517bf3"></circle><circle cx="20" cy="17" r="1" fill="#517bf3"></circle><path d="m24 27-6 6 6 6m14-12 6 6-6 6m-5-14-5 16" stroke="#3162ef" fill="none" stroke-width="2.8"></path></g><path d="M30 96L94 64l32 15v5l-59 32q-4 2-8 0L30 101Z" fill="url(#ink1)"></path><path d="M30 96L94 64l32 15-63 34Z" fill="url(#ice0)"></path><g transform="matrix(1 -.5 1 .5 37 96)"><rect width="54" height="16" rx="2" fill="#6a82a9"></rect><path d="M2 2h51" stroke="#1b335c" stroke-width="3" stroke-dasharray="4 1"></path><path d="M2 6h51" stroke="#1b335c" stroke-width="3" stroke-dasharray="4 1"></path><path d="M2 10h51" stroke="#1b335c" stroke-width="3" stroke-dasharray="4 1"></path><path d="M2 14h51" stroke="#1b335c" stroke-width="3" stroke-dasharray="4 1"></path><rect x="18" y="18" width="19" height="9" rx="1.5" fill="#bbcde9"></rect></g></g></svg><span>用戶端</span></a><a href="#lesson-04" aria-label="負載平衡，前往第 04 課"><svg class="hardware" aria-hidden="true" viewBox="8 0 124 124"><g transform="translate(16.1 76) scale(0.77)"><path d="M3 -3V15q0 3 5 5l55 29q4 2 7 2V32L3 -3" fill="url(#gold1)"></path><path d="M137 -3V15q0 3 -5 5L77 49q-4 2 -7 2H69V32L137 -3" fill="url(#gold2)"></path><path d="M 5 0 Q 0 -3 5 -6 L 63 -36 Q 70 -40 77 -36 L 135 -6 Q 140 -3 135 0 L 77 30 Q 70 34 63 30 Z" fill="url(#gold0)" stroke="white" stroke-opacity=".56" stroke-width="1.4"></path><g transform="matrix(1 .52 0 1 11 6)"><rect width="50" height="10" rx="3" fill="#122853"></rect><rect x="4" y="2.5" width="2.5" height="5" rx="1" fill="#33ffbf"></rect><rect x="9" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="14" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="25" y="3.8" width="20" height="2.5" rx="1" fill="#06152e"></rect></g><g transform="matrix(1 -.52 0 1 84 26)" fill="#081f55" opacity=".6"><rect x="0" width="2.2" height="9" rx="1"></rect><rect x="4" width="2.2" height="9" rx="1"></rect><rect x="8" width="2.2" height="9" rx="1"></rect><rect x="12" width="2.2" height="9" rx="1"></rect><rect x="16" width="2.2" height="9" rx="1"></rect><rect x="20" width="2.2" height="9" rx="1"></rect><rect x="24" width="2.2" height="9" rx="1"></rect><rect x="28" width="2.2" height="9" rx="1"></rect><rect x="32" width="2.2" height="9" rx="1"></rect><rect x="36" width="2.2" height="9" rx="1"></rect></g></g><g transform="translate(21.700000000000003 70) scale(0.69)"><path d="M3 -3V3q0 3 5 5l55 29q4 2 7 2V32L3 -3" fill="url(#ink1)"></path><path d="M137 -3V3q0 3 -5 5L77 37q-4 2 -7 2H69V32L137 -3" fill="url(#ink2)"></path><path d="M 5 0 Q 0 -3 5 -6 L 63 -36 Q 70 -40 77 -36 L 135 -6 Q 140 -3 135 0 L 77 30 Q 70 34 63 30 Z" fill="url(#ink0)" stroke="white" stroke-opacity=".56" stroke-width="1.4"></path></g><g transform="translate(16.1 55) scale(0.77)"><path d="M3 -3V22q0 3 5 5l55 29q4 2 7 2V32L3 -3" fill="url(#gold1)"></path><path d="M137 -3V22q0 3 -5 5L77 56q-4 2 -7 2H69V32L137 -3" fill="url(#gold2)"></path><path d="M 5 0 Q 0 -3 5 -6 L 63 -36 Q 70 -40 77 -36 L 135 -6 Q 140 -3 135 0 L 77 30 Q 70 34 63 30 Z" fill="url(#gold0)" stroke="white" stroke-opacity=".56" stroke-width="1.4"></path><g transform="matrix(1 .52 0 1 11 6)"><rect width="50" height="10" rx="3" fill="#122853"></rect><rect x="4" y="2.5" width="2.5" height="5" rx="1" fill="#33ffbf"></rect><rect x="9" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="14" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="25" y="3.8" width="20" height="2.5" rx="1" fill="#06152e"></rect></g><g transform="matrix(1 -.52 0 1 84 26)" fill="#081f55" opacity=".6"><rect x="0" width="2.2" height="9" rx="1"></rect><rect x="4" width="2.2" height="9" rx="1"></rect><rect x="8" width="2.2" height="9" rx="1"></rect><rect x="12" width="2.2" height="9" rx="1"></rect><rect x="16" width="2.2" height="9" rx="1"></rect><rect x="20" width="2.2" height="9" rx="1"></rect><rect x="24" width="2.2" height="9" rx="1"></rect><rect x="28" width="2.2" height="9" rx="1"></rect><rect x="32" width="2.2" height="9" rx="1"></rect><rect x="36" width="2.2" height="9" rx="1"></rect></g></g><g transform="translate(0 53)"><g transform="matrix(1 .51 -1 .51 70 0)" fill="none" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 22V-18m-6 6 6-6 6 6M0 14q0-11-10-11h-10m6-7-7 7 7 7M0 14q0-11 10-11h10m-6-7 7 7-7 7"></path></g></g></svg><span>負載平衡</span></a><a href="#lesson-03" aria-label="應用主機，前往第 03 課"><svg class="hardware" aria-hidden="true" viewBox="8 0 124 124"><g><g transform="translate(24.5 82) scale(0.65)"><path d="M3 -3V18q0 3 5 5l55 29q4 2 7 2V32L3 -3" fill="url(#ink1)"></path><path d="M137 -3V18q0 3 -5 5L77 52q-4 2 -7 2H69V32L137 -3" fill="url(#ink2)"></path><path d="M 5 0 Q 0 -3 5 -6 L 63 -36 Q 70 -40 77 -36 L 135 -6 Q 140 -3 135 0 L 77 30 Q 70 34 63 30 Z" fill="url(#ink0)" stroke="white" stroke-opacity=".56" stroke-width="1.4"></path></g><g transform="translate(21 78) scale(0.7)"><path d="M3 -3V18q0 3 5 5l55 29q4 2 7 2V32L3 -3" fill="url(#blue1)"></path><path d="M137 -3V18q0 3 -5 5L77 52q-4 2 -7 2H69V32L137 -3" fill="url(#blue2)"></path><path d="M 5 0 Q 0 -3 5 -6 L 63 -36 Q 70 -40 77 -36 L 135 -6 Q 140 -3 135 0 L 77 30 Q 70 34 63 30 Z" fill="url(#blue0)" stroke="white" stroke-opacity=".56" stroke-width="1.4"></path><g transform="matrix(1 .52 0 1 11 6)"><rect width="50" height="10" rx="3" fill="#122853"></rect><rect x="4" y="2.5" width="2.5" height="5" rx="1" fill="#33ffbf"></rect><rect x="9" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="14" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="25" y="3.8" width="20" height="2.5" rx="1" fill="#06152e"></rect></g><g transform="matrix(1 -.52 0 1 84 26)" fill="#081f55" opacity=".6"><rect x="0" width="2.2" height="9" rx="1"></rect><rect x="4" width="2.2" height="9" rx="1"></rect><rect x="8" width="2.2" height="9" rx="1"></rect><rect x="12" width="2.2" height="9" rx="1"></rect><rect x="16" width="2.2" height="9" rx="1"></rect><rect x="20" width="2.2" height="9" rx="1"></rect><rect x="24" width="2.2" height="9" rx="1"></rect><rect x="28" width="2.2" height="9" rx="1"></rect><rect x="32" width="2.2" height="9" rx="1"></rect><rect x="36" width="2.2" height="9" rx="1"></rect></g></g></g><g><g transform="translate(24.5 60) scale(0.65)"><path d="M3 -3V18q0 3 5 5l55 29q4 2 7 2V32L3 -3" fill="url(#ink1)"></path><path d="M137 -3V18q0 3 -5 5L77 52q-4 2 -7 2H69V32L137 -3" fill="url(#ink2)"></path><path d="M 5 0 Q 0 -3 5 -6 L 63 -36 Q 70 -40 77 -36 L 135 -6 Q 140 -3 135 0 L 77 30 Q 70 34 63 30 Z" fill="url(#ink0)" stroke="white" stroke-opacity=".56" stroke-width="1.4"></path></g><g transform="translate(21 56) scale(0.7)"><path d="M3 -3V18q0 3 5 5l55 29q4 2 7 2V32L3 -3" fill="url(#blue1)"></path><path d="M137 -3V18q0 3 -5 5L77 52q-4 2 -7 2H69V32L137 -3" fill="url(#blue2)"></path><path d="M 5 0 Q 0 -3 5 -6 L 63 -36 Q 70 -40 77 -36 L 135 -6 Q 140 -3 135 0 L 77 30 Q 70 34 63 30 Z" fill="url(#blue0)" stroke="white" stroke-opacity=".56" stroke-width="1.4"></path><g transform="matrix(1 .52 0 1 11 6)"><rect width="50" height="10" rx="3" fill="#122853"></rect><rect x="4" y="2.5" width="2.5" height="5" rx="1" fill="#33ffbf"></rect><rect x="9" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="14" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="25" y="3.8" width="20" height="2.5" rx="1" fill="#06152e"></rect></g><g transform="matrix(1 -.52 0 1 84 26)" fill="#081f55" opacity=".6"><rect x="0" width="2.2" height="9" rx="1"></rect><rect x="4" width="2.2" height="9" rx="1"></rect><rect x="8" width="2.2" height="9" rx="1"></rect><rect x="12" width="2.2" height="9" rx="1"></rect><rect x="16" width="2.2" height="9" rx="1"></rect><rect x="20" width="2.2" height="9" rx="1"></rect><rect x="24" width="2.2" height="9" rx="1"></rect><rect x="28" width="2.2" height="9" rx="1"></rect><rect x="32" width="2.2" height="9" rx="1"></rect><rect x="36" width="2.2" height="9" rx="1"></rect></g></g></g><g><g transform="translate(24.5 38) scale(0.65)"><path d="M3 -3V18q0 3 5 5l55 29q4 2 7 2V32L3 -3" fill="url(#ink1)"></path><path d="M137 -3V18q0 3 -5 5L77 52q-4 2 -7 2H69V32L137 -3" fill="url(#ink2)"></path><path d="M 5 0 Q 0 -3 5 -6 L 63 -36 Q 70 -40 77 -36 L 135 -6 Q 140 -3 135 0 L 77 30 Q 70 34 63 30 Z" fill="url(#ink0)" stroke="white" stroke-opacity=".56" stroke-width="1.4"></path></g><g transform="translate(21 34) scale(0.7)"><path d="M3 -3V18q0 3 5 5l55 29q4 2 7 2V32L3 -3" fill="url(#blue1)"></path><path d="M137 -3V18q0 3 -5 5L77 52q-4 2 -7 2H69V32L137 -3" fill="url(#blue2)"></path><path d="M 5 0 Q 0 -3 5 -6 L 63 -36 Q 70 -40 77 -36 L 135 -6 Q 140 -3 135 0 L 77 30 Q 70 34 63 30 Z" fill="url(#blue0)" stroke="white" stroke-opacity=".56" stroke-width="1.4"></path><g transform="matrix(1 .52 0 1 11 6)"><rect width="50" height="10" rx="3" fill="#122853"></rect><rect x="4" y="2.5" width="2.5" height="5" rx="1" fill="#33ffbf"></rect><rect x="9" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="14" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="25" y="3.8" width="20" height="2.5" rx="1" fill="#06152e"></rect></g><g transform="matrix(1 -.52 0 1 84 26)" fill="#081f55" opacity=".6"><rect x="0" width="2.2" height="9" rx="1"></rect><rect x="4" width="2.2" height="9" rx="1"></rect><rect x="8" width="2.2" height="9" rx="1"></rect><rect x="12" width="2.2" height="9" rx="1"></rect><rect x="16" width="2.2" height="9" rx="1"></rect><rect x="20" width="2.2" height="9" rx="1"></rect><rect x="24" width="2.2" height="9" rx="1"></rect><rect x="28" width="2.2" height="9" rx="1"></rect><rect x="32" width="2.2" height="9" rx="1"></rect><rect x="36" width="2.2" height="9" rx="1"></rect></g></g></g><g transform="translate(0 31)"><g transform="matrix(1 .51 -1 .51 70 0)"><path d="M-14 -12h28v24h-28Z" fill="none" stroke="white" stroke-width="2" opacity=".6"></path><rect x="-8" y="-6" width="16" height="12" rx="1" fill="white" opacity=".65"></rect></g></g></svg><span>應用主機</span></a><a href="#lesson-06" aria-label="快取，前往第 06 課"><svg class="hardware" aria-hidden="true" viewBox="8 0 124 124"><g transform="translate(16.1 76) scale(0.77)"><path d="M3 -3V15q0 3 5 5l55 29q4 2 7 2V32L3 -3" fill="url(#aqua1)"></path><path d="M137 -3V15q0 3 -5 5L77 49q-4 2 -7 2H69V32L137 -3" fill="url(#aqua2)"></path><path d="M 5 0 Q 0 -3 5 -6 L 63 -36 Q 70 -40 77 -36 L 135 -6 Q 140 -3 135 0 L 77 30 Q 70 34 63 30 Z" fill="url(#aqua0)" stroke="white" stroke-opacity=".56" stroke-width="1.4"></path><g transform="matrix(1 .52 0 1 11 6)"><rect width="50" height="10" rx="3" fill="#122853"></rect><rect x="4" y="2.5" width="2.5" height="5" rx="1" fill="#33ffbf"></rect><rect x="9" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="14" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="25" y="3.8" width="20" height="2.5" rx="1" fill="#06152e"></rect></g><g transform="matrix(1 -.52 0 1 84 26)" fill="#081f55" opacity=".6"><rect x="0" width="2.2" height="9" rx="1"></rect><rect x="4" width="2.2" height="9" rx="1"></rect><rect x="8" width="2.2" height="9" rx="1"></rect><rect x="12" width="2.2" height="9" rx="1"></rect><rect x="16" width="2.2" height="9" rx="1"></rect><rect x="20" width="2.2" height="9" rx="1"></rect><rect x="24" width="2.2" height="9" rx="1"></rect><rect x="28" width="2.2" height="9" rx="1"></rect><rect x="32" width="2.2" height="9" rx="1"></rect><rect x="36" width="2.2" height="9" rx="1"></rect></g></g><g transform="translate(21.700000000000003 70) scale(0.69)"><path d="M3 -3V3q0 3 5 5l55 29q4 2 7 2V32L3 -3" fill="url(#ink1)"></path><path d="M137 -3V3q0 3 -5 5L77 37q-4 2 -7 2H69V32L137 -3" fill="url(#ink2)"></path><path d="M 5 0 Q 0 -3 5 -6 L 63 -36 Q 70 -40 77 -36 L 135 -6 Q 140 -3 135 0 L 77 30 Q 70 34 63 30 Z" fill="url(#ink0)" stroke="white" stroke-opacity=".56" stroke-width="1.4"></path></g><g transform="translate(16.1 55) scale(0.77)"><path d="M3 -3V22q0 3 5 5l55 29q4 2 7 2V32L3 -3" fill="url(#aqua1)"></path><path d="M137 -3V22q0 3 -5 5L77 56q-4 2 -7 2H69V32L137 -3" fill="url(#aqua2)"></path><path d="M 5 0 Q 0 -3 5 -6 L 63 -36 Q 70 -40 77 -36 L 135 -6 Q 140 -3 135 0 L 77 30 Q 70 34 63 30 Z" fill="url(#aqua0)" stroke="white" stroke-opacity=".56" stroke-width="1.4"></path><g transform="matrix(1 .52 0 1 11 6)"><rect width="50" height="10" rx="3" fill="#122853"></rect><rect x="4" y="2.5" width="2.5" height="5" rx="1" fill="#33ffbf"></rect><rect x="9" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="14" y="2.5" width="2.5" height="5" rx="1" fill="#6999ff"></rect><rect x="25" y="3.8" width="20" height="2.5" rx="1" fill="#06152e"></rect></g><g transform="matrix(1 -.52 0 1 84 26)" fill="#081f55" opacity=".6"><rect x="0" width="2.2" height="9" rx="1"></rect><rect x="4" width="2.2" height="9" rx="1"></rect><rect x="8" width="2.2" height="9" rx="1"></rect><rect x="12" width="2.2" height="9" rx="1"></rect><rect x="16" width="2.2" height="9" rx="1"></rect><rect x="20" width="2.2" height="9" rx="1"></rect><rect x="24" width="2.2" height="9" rx="1"></rect><rect x="28" width="2.2" height="9" rx="1"></rect><rect x="32" width="2.2" height="9" rx="1"></rect><rect x="36" width="2.2" height="9" rx="1"></rect></g></g><g transform="translate(0 53)"><g transform="matrix(1 .51 -1 .51 70 0)" fill="none" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-2 -23 -19 6h14l-4 18L17 -5H3L11 -23Z" fill="white" stroke-width="1"></path></g></g></svg><span>快取</span></a><a href="#lesson-02" aria-label="資料庫，前往第 02 課"><svg class="hardware" aria-hidden="true" viewBox="8 0 124 124"><g><g transform="translate(0 78)"><ellipse cx="70" cy="18" rx="36" ry="17" fill="url(#plum2)"></ellipse><path d="M31 0v17a39 17 0 0 0 78 0V0Z" fill="url(#cylinder)"></path><ellipse cx="70" rx="39" ry="17" fill="url(#plum0)" stroke="white" stroke-opacity=".62" stroke-width="1.6"></ellipse><circle cx="44" cy="21" r="2.1" fill="white"></circle><circle cx="51" cy="24" r="2.1" fill="white" opacity=".5"></circle></g><g transform="translate(0 55)"><ellipse cx="70" cy="18" rx="36" ry="17" fill="url(#plum2)"></ellipse><path d="M31 0v17a39 17 0 0 0 78 0V0Z" fill="url(#cylinder)"></path><ellipse cx="70" rx="39" ry="17" fill="url(#plum0)" stroke="white" stroke-opacity=".62" stroke-width="1.6"></ellipse><circle cx="44" cy="21" r="2.1" fill="white"></circle><circle cx="51" cy="24" r="2.1" fill="white" opacity=".5"></circle></g><g transform="translate(0 32)"><ellipse cx="70" cy="18" rx="36" ry="17" fill="url(#plum2)"></ellipse><path d="M31 0v17a39 17 0 0 0 78 0V0Z" fill="url(#cylinder)"></path><ellipse cx="70" rx="39" ry="17" fill="url(#plum0)" stroke="white" stroke-opacity=".62" stroke-width="1.6"></ellipse><circle cx="44" cy="21" r="2.1" fill="white"></circle><circle cx="51" cy="24" r="2.1" fill="white" opacity=".5"></circle></g><ellipse cx="70" cy="32" rx="30" ry="11" stroke="white" stroke-opacity=".3" fill="none"></ellipse></g></svg><span>資料庫</span></a></div><figcaption>書籤查詢路徑　·　點選元件前往相關練習</figcaption></figure>
+<p class="help">先在模擬器打開「新手教學」，選第 1 課。回到講義查看題目，完成後再展開解說。</p>
+<details><summary>如何作答、匯入練習檔及記錄結果</summary><div class="answer"><ul>
+<li>預計四次課，每次約 40–60 分鐘。只需會操作瀏覽器，不要求會寫程式。可以分次練習。</li>
+<li><strong>內建實作</strong>　打開「新手教學」即可依課號選課。每課按「檢查答案」可取得回饋，第 4 課含分流和停機兩個階段。第 5、11 課須同時完成故障實驗與單選。第 13 課在分片板拖曳或點選帳號。</li>
+<li><strong>補充練習</strong>　題目附的 JSON 是同一份起始架構。直接在教學內作答即可。若要在自由畫布延伸實驗，先匯出要保留的工作稿，再離開教學，按「儲存」旁的箭頭 →「匯入 JSON」。自由畫布不計入通關。</li>
+<li><strong>延伸推演</strong>　開放式取捨、架構圖與口頭設計審查請使用每課下方的解說自評。</li>
+<li>每題都可以重做。先記錄基準，修改一個變因，比對吞吐量、錯誤率和延遲。請把結論寫成「我觀察到＿＿，所以改了＿＿。結果是＿＿，仍要承擔＿＿」。</li>
+<li>本課的 req/s 是每秒請求數，ms 是毫秒。吞吐量是每秒成功完成的數量。教學模式裡的「讀懂指標」可解釋當前數據。圖上的箭頭表示請求方向。點元件可查看輸入、使用率和「模擬停機」，點連線可刪除它。</li>
+</ul>
+</div></details>
+</div>
+<div class="unit"><span>單元一</span><h2>第一個使用者</h2><p>畫出一次請求和一次寫入，說明何時要把資料庫獨立出來。</p></div><article id="lesson-01"><div class="ref"><span>內建第 1 課</span>PDF 5–7，圖 1-1、1-2</div>
+    <h3><span>01</span>輸入網址後，瀏覽器先找誰？</h3>
+    <p><strong>起點</strong>　網站、程式與資料暫時在同一台主機。瀏覽器和手機 App 都可以當用戶端（Client）。第一次開啟網站而且沒有暫存紀錄時，網域名稱系統（DNS）協助把網址中的主機名稱查成網路位址（IP）。接著用戶端用網頁通訊協定（HTTP）向伺服器請求資料。回應可能是網頁內容（HTML），也可能是 App 要用的資料（JSON）。</p>
+<p><strong>實作</strong>　內建第 1 課「送出第一個請求」。從空白拖入 Client 與 App Server，按「連線」並依序選取兩端。另將「收到 HTML 或 JSON、查詢網域、送出 HTTP、取得 IP」排好順序。</p>
+<p><strong>驗收</strong>　吞吐量 100 req/s、錯誤率 0%。能解釋為何作業只畫 HTTP 路徑。不要把 DNS 畫成所有 HTTP 資料都要經過的代理。若沒有封包，先檢查箭頭方向。</p>
+
+    <details><summary>第 01 課解說與追問</summary><div class="answer"><p><strong>參考解法</strong>　把 Client 連到 App Server。每秒 100 次全部成功。沒有快取紀錄時，簡化順序為查詢網域 → 取得 IP → 送出 HTTP 請求 → 收到 HTML 或 JSON。HTML 可用來描述頁面，JSON 常用來傳遞結構化資料。</p>
+<p><strong>追問</strong>　DNS 查詢完成後，HTTP 回應會經過 DNS 嗎？DNS 協助找到服務位置，瀏覽器會向目標服務建立連線。第一題只畫後半段。模擬器的 DNS 節點只能粗估查詢帶來的延遲。</p>
+</div></details></article><article id="lesson-02"><div class="ref"><span>內建第 2 課</span>PDF 8，圖 1-3</div>
+    <h3><span>02</span>重啟伺服器後，書籤還在嗎？</h3>
+    <p><strong>起點</strong>　使用者與收藏有關聯，後台還要查詢多人共用的資料夾。把 Web 層與資料層拆開可以分別擴充。關聯表適合此處的跨表查詢。若只按網址識別碼取回格式多變的預覽文件，也可評估文件型或鍵值型儲存。</p>
+<p><strong>實作</strong>　內建第 2 課「記住收藏的網址」。加入 SQL Database，讓收藏經由應用層寫入。另為「資料夾成員權限」和「預覽結果文件」選擇資料模型，各提出一個理由。</p>
+<p><strong>驗收</strong>　每秒 200 筆寫入抵達 SQL，沒有 Client 直連資料庫。說明只靠吞吐量為何不能證明資料有保存。資料模型選擇依存取方式評分。</p>
+
+    <details><summary>第 02 課解說與追問</summary><div class="answer"><p><strong>參考解法</strong>　Client → App Server → SQL Database。SQL 每秒收到 200 筆寫入。題目的寫入成本是讀取的兩倍，所以使用 400 個工作單位，占 800 容量的 50%。若拿掉 SQL，App Server 仍可回應，但沒有驗證儲存路徑。</p>
+<p><strong>追問</strong>　共用資料夾需要檢查成員、角色和書籤關係，可用 SQL 的關聯與交易。若預覽結果只按網址 ID 讀取且欄位因網站而變，可考慮文件型資料庫。要確認資料持久性，還得在實際服務重啟後讀回剛才的書籤。</p>
+</div></details></article><div class="unit"><span>單元二</span><h2>哪一層先撐不住？</h2><p>先算平時需要的容量，再停一台主機，確認流量能去哪裡。</p></div><article id="lesson-03"><div class="ref"><span>內建第 3 課</span>PDF 9</div>
+    <h3><span>03</span>原機器加大就夠嗎？</h3>
+    <p><strong>起點</strong>　每秒來 600 個請求，伺服器每秒只能處理 300 個。提高單機資源稱為垂直擴充，增加處理同一類工作的機器稱為水平擴充。</p>
+<p><strong>實作</strong>　內建第 3 課「讀懂容量與瓶頸」。先預測原本會丟幾個，再只調整處理容量，找出達標的最小值。最後模擬這台機器停機，再復原。</p>
+<p><strong>驗收</strong>　600 req/s 全部成功，使用率不超過 75%。能用需求除以容量說明答案，並指出升級單機仍留下一個故障點。</p>
+
+    <details><summary>第 03 課解說與追問</summary><div class="answer"><p><strong>參考解法</strong>　原來每秒成功 300、丟棄 300，錯誤率 50%。最低容量是 600 ÷ 0.75 = <strong>800</strong>。容量只調到 600 也能全部成功，但已沒有餘裕。</p>
+<p><strong>追問</strong>　把容量再提高十倍能避免單機故障嗎？唯一的主機停機時，仍有 600 req/s 無處可去。先恢復主機再交卷。</p>
+</div></details></article><article id="lesson-04"><div class="ref"><span>內建第 4 課</span>PDF 10–11，圖 1-4</div>
+    <h3><span>04</span>平均分流後，可以放心維修嗎？</h3>
+    <p><strong>起點</strong>　讓 Client 只連到公開入口，負載平衡器把請求交給後方的健康主機。兩台前後串起來仍會處理同一批請求。</p>
+<p><strong>實作</strong>　在第 4 課先做「平均分流」，再做「停機備援」。兩題的負載分別是 1,500 與 1,600 req/s，每台上限 1,000。</p>
+<p><strong>驗收</strong>　第一題兩台各收到 750。第二題輪流關掉每台伺服器後仍能處理 1,600 req/s。指出若所有機器都依賴同一資料庫，下次該測哪一層。</p>
+
+    <details><summary>第 04 課解說與追問</summary><div class="answer"><p><strong>參考解法</strong>　把兩台 App Server 並聯到同一個 Load Balancer。1,500 ÷ 2 = 750，每台使用率 75%。第二題換成 1,600 req/s，若只部署兩台，停一台就會丟棄 600，錯誤率 37.5%。部署三台，每台容量 1,000，停一台後每台分到 800。</p>
+<p><strong>追問</strong>　再加兩台應用伺服器能修復共用資料庫故障嗎？沿著每個分支走到底，找出共同依賴。除了資料庫，入口本身也應有獨立的故障演練。</p>
+</div></details></article><article id="lesson-05"><div class="ref"><span>內建第 5 課</span>PDF 12–14，圖 1-5、1-6</div>
+    <h3><span>05</span>兩條資料庫連線代表有副本嗎？</h3>
+    <p><strong>起點</strong>　資料複寫讓多個地方持有相同資料。先採用一個寫入主庫與數個唯讀副本的設計。新增、更新與刪除要到主庫。讀取可分給副本，但副本可能還沒跟上最新寫入。</p>
+<p><strong>實作</strong>　使用內建起始架構 「05 錯誤的雙資料庫設計」。觀察兩條線，再停掉其中一庫。接著在紙上改成一主兩讀，為 1,000 req/s、90% 讀取標注各庫流量。分別推演一台讀庫與主庫故障。</p>
+<p><strong>驗收</strong>　每庫容量為 800 單位/s，讀一次耗 1 單位，寫一次耗 2 單位，先忽略複寫本身的消耗。能說出實測的失敗比例、正常讀寫分配，以及讀庫失去一台後的容量缺口。主庫故障時要說明如何避免兩個寫入者、如何確認副本資料足夠新。普通分支只會均分讀寫，畫布沒有複寫或升主能力。</p>
+<div class="file"><a href="data:application/json;base64,ewogICJ2ZXJzaW9uIjogMSwKICAibmFtZSI6ICIwNSDCtyDlhanmop3nt5rku6PooajmnInlia/mnKzll44iLAogICJzY2VuYXJpbyI6ICJjdXN0b20iLAogICJub2RlcyI6IFsKICAgIHsKICAgICAgImlkIjogIm4wIiwKICAgICAgIm5hbWUiOiAiQ2xpZW50IiwKICAgICAgImtpbmQiOiAiY2xpZW50IiwKICAgICAgIngiOiAtMzAwLAogICAgICAieSI6IDAsCiAgICAgICJjYXBhY2l0eSI6IDMwMDAwLAogICAgICAibGF0ZW5jeSI6IDEsCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAibjEiLAogICAgICAibmFtZSI6ICJBcHAgU2VydmVyIiwKICAgICAgImtpbmQiOiAic2VydmVyIiwKICAgICAgIngiOiAtNTAsCiAgICAgICJ5IjogMCwKICAgICAgImNhcGFjaXR5IjogMTYwMCwKICAgICAgImxhdGVuY3kiOiAxMiwKICAgICAgImhpdCI6IDgwLAogICAgICAiYnVmZmVyIjogODAwMCwKICAgICAgImZhY3RvciI6IDEsCiAgICAgICJsaW1pdCI6IDMwMDAsCiAgICAgICJ3ZWlnaHRlZCI6IGZhbHNlLAogICAgICAiYnlwYXNzIjogZmFsc2UsCiAgICAgICJkb3duIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJuMiIsCiAgICAgICJuYW1lIjogIlNRTCBBIiwKICAgICAgImtpbmQiOiAic3FsIiwKICAgICAgIngiOiAyMTAsCiAgICAgICJ5IjogLTExOCwKICAgICAgImNhcGFjaXR5IjogODAwLAogICAgICAibGF0ZW5jeSI6IDE2LAogICAgICAiaGl0IjogODAsCiAgICAgICJidWZmZXIiOiA4MDAwLAogICAgICAiZmFjdG9yIjogMiwKICAgICAgImxpbWl0IjogMzAwMCwKICAgICAgIndlaWdodGVkIjogZmFsc2UsCiAgICAgICJieXBhc3MiOiBmYWxzZSwKICAgICAgImRvd24iOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogIm4zIiwKICAgICAgIm5hbWUiOiAiU1FMIEIiLAogICAgICAia2luZCI6ICJzcWwiLAogICAgICAieCI6IDIxMCwKICAgICAgInkiOiAxMTgsCiAgICAgICJjYXBhY2l0eSI6IDgwMCwKICAgICAgImxhdGVuY3kiOiAxNiwKICAgICAgImhpdCI6IDgwLAogICAgICAiYnVmZmVyIjogODAwMCwKICAgICAgImZhY3RvciI6IDIsCiAgICAgICJsaW1pdCI6IDMwMDAsCiAgICAgICJ3ZWlnaHRlZCI6IGZhbHNlLAogICAgICAiYnlwYXNzIjogZmFsc2UsCiAgICAgICJkb3duIjogZmFsc2UKICAgIH0KICBdLAogICJlZGdlcyI6IFsKICAgIHsKICAgICAgImZyb20iOiAibjAiLAogICAgICAidG8iOiAibjEiLAogICAgICAiY3V0IjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJmcm9tIjogIm4xIiwKICAgICAgInRvIjogIm4yIiwKICAgICAgImN1dCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiZnJvbSI6ICJuMSIsCiAgICAgICJ0byI6ICJuMyIsCiAgICAgICJjdXQiOiBmYWxzZQogICAgfQogIF0sCiAgInRyYWZmaWMiOiB7CiAgICAicnBzIjogMTAwMCwKICAgICJ1c2VycyI6IDIwMDAwLAogICAgInJlYWQiOiA5MCwKICAgICJuZXR3b3JrIjogNCwKICAgICJwYXR0ZXJuIjogInN0ZWFkeSIsCiAgICAic3VyZ2UiOiBmYWxzZSwKICAgICJzcGlrZSI6IGZhbHNlCiAgfQp9Cg==" download="05-replication.json"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 14v3h14v-3"/></svg>下載第 05 課起始檔</a><code>05-replication.json</code></div>
+    <details><summary>第 05 課解說與追問</summary><div class="answer"><p><strong>畫布結果</strong>　A、B 各有 450 讀、50 寫，每秒各用 550 個工作單位。停掉 B，普通分支仍把一半流量送往 B，成功量降至 500，錯誤率 50%。兩個節點各分到部分寫入，沒有機制讓雙方得到相同資料。</p>
+<p><strong>另紙推演</strong>　主庫每秒處理 100 寫，占 200 單位。兩個讀取副本各分得 450 讀。忽略複寫成本，少一個副本時剩下的要接 900，超出單庫 800 的容量 100。可增加一個讀取副本，或把部分可承受的讀取切回主庫並檢查容量。</p>
+<p><strong>追問</strong>　新增後立即讀不到可能是副本落後。可短暫向主庫讀取自己的更新。主庫失效時先隔離舊寫入端，核對副本進度與可接受的資料損失，再提升一個副本、切換寫入、重建備援。圖上的第二條線無法保證這個流程發生。</p>
+</div></details></article><div class="unit"><span>單元三</span><h2>更快，也要保留正確的資料</h2><p>區分網頁資料、靜態檔案和登入狀態，練習切換主機與機房。</p></div><article id="lesson-06"><div class="ref"><span>內建第 6 課</span>PDF 15–16，圖 1-7、1-8</div>
+    <h3><span>06</span>哪些書籤值得快取？</h3>
+    <p><strong>起點</strong>　重複讀取的公開書籤可以先查暫存資料，未命中再從來源載入。快取空間有限，需要設定存活時間（TTL）與淘汰規則。使用者改了網址，舊值還能保留多久？</p>
+<p><strong>實作</strong>　內建第 6 課「讓熱門書籤讀得更快」。先預測讀取命中率 80% 時 SQL 的輸入。再插入 Cache，找出使回源不超過 190 req/s 的最低整數命中率。補答應在更名時主動失效，還是等待過期。</p>
+<p><strong>驗收</strong>　成功量維持 1,000 req/s。計算時拆開 900 次讀取和 100 次寫入。能分別說明 TTL 太短、太長的代價，以及快取滿時可依最近使用時間淘汰的理由。此處命中率是可調參數，沒有真的儲存或淘汰項目。</p>
+
+    <details><summary>第 06 課解說與追問</summary><div class="answer"><p><strong>參考解法</strong>　Client → App Server → Cache → SQL。命中率 80% 時，回源 900 × 0.2 + 100 = 280 req/s。SQL 最多收到 190，其中有 100 寫，只能留下 90 讀，所以至少要命中 810 ÷ 900 = <strong>90%</strong> 的讀取。</p>
+<p><strong>追問</strong>　更名後可在資料庫寫入成功時移除舊快取，讓下一次讀取重建。TTL 是快取可存活的時間，太短會頻繁回源，太長會增加呈現舊資料的風險。空間滿時，可優先淘汰最久未使用的資料（LRU）。快取清空後應能從持久儲存重建。</p>
+</div></details></article><article id="lesson-07"><div class="ref"><span>內建第 7 課</span>PDF 17–19，圖 1-9 至 1-11</div>
+    <h3><span>07</span>縮圖放在使用者附近</h3>
+    <p><strong>起點</strong>　書籤列表是動態資料，帶版本的公開縮圖是靜態檔案。內容傳遞網路（CDN）在靠近讀者的節點提供快取，讀取未命中才回到來源。</p>
+<p><strong>實作</strong>　使用內建起始架構 「07 只有來源的圖片服務」。保留每秒 2,000 次下載與來源容量 500，移除原直連，把 CDN 接到 Client 和 Object Storage 之間。調整命中率讓回源最多 300。再開啟 CDN 的故障繞過。保持在線交卷，系統會模擬停機。</p>
+<p><strong>驗收</strong>　健康時無丟棄。故障時能用來源容量解釋為何繞過仍有失敗。提出一個替換舊縮圖的方法，以及不值得長期快取的檔案類型。這題測回源量，沒有模擬實際地理距離或帳單。</p>
+<div class="file"><a href="data:application/json;base64,ewogICJ2ZXJzaW9uIjogMSwKICAibmFtZSI6ICIwNyDCtyDlhazplovnuK7lnJbnmoTkuIvovInot6/lvpEiLAogICJzY2VuYXJpbyI6ICJjdXN0b20iLAogICJub2RlcyI6IFsKICAgIHsKICAgICAgImlkIjogIm4wIiwKICAgICAgIm5hbWUiOiAiQ2xpZW50IiwKICAgICAgImtpbmQiOiAiY2xpZW50IiwKICAgICAgIngiOiAtMjgwLAogICAgICAieSI6IDAsCiAgICAgICJjYXBhY2l0eSI6IDMwMDAwLAogICAgICAibGF0ZW5jeSI6IDEsCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAibjEiLAogICAgICAibmFtZSI6ICJPYmplY3QgU3RvcmFnZSIsCiAgICAgICJraW5kIjogInN0b3JhZ2UiLAogICAgICAieCI6IDI4MCwKICAgICAgInkiOiAwLAogICAgICAiY2FwYWNpdHkiOiA1MDAsCiAgICAgICJsYXRlbmN5IjogMzgsCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9CiAgXSwKICAiZWRnZXMiOiBbCiAgICB7CiAgICAgICJmcm9tIjogIm4wIiwKICAgICAgInRvIjogIm4xIiwKICAgICAgImN1dCI6IGZhbHNlCiAgICB9CiAgXSwKICAidHJhZmZpYyI6IHsKICAgICJycHMiOiAyMDAwLAogICAgInVzZXJzIjogMjAwMDAsCiAgICAicmVhZCI6IDEwMCwKICAgICJuZXR3b3JrIjogNCwKICAgICJwYXR0ZXJuIjogInN0ZWFkeSIsCiAgICAic3VyZ2UiOiBmYWxzZSwKICAgICJzcGlrZSI6IGZhbHNlCiAgfQp9Cg==" download="07-cdn.json"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 14v3h14v-3"/></svg>下載第 07 課起始檔</a><code>07-cdn.json</code></div>
+    <details><summary>第 07 課解說與追問</summary><div class="answer"><p><strong>參考解法</strong>　起始時來源最多回應 500，錯誤率 75%。刪掉直連，改接 Client → CDN → Object Storage。全部是讀取，最低命中率為 1 − 300 ÷ 2,000 = <strong>85%</strong>。每秒 1,700 次由 CDN 回應，來源只接 300，總成功量 2,000。84% 時會回源 320，雖然都成功，仍超出題目預算。</p>
+<p><strong>追問</strong>　打開「故障時繞過」再停掉 CDN，來源重新收到 2,000，錯誤率回到 75%。可以用帶版本的檔名替換縮圖，讓新版使用新網址。罕見且經常變動的檔案可能不值得支付分發和失效成本。個人化內容還需檢查存取權限。</p>
+</div></details></article><article id="lesson-08"><div class="ref"><span>內建第 8 課</span>PDF 20–22，圖 1-12 至 1-14</div>
+    <h3><span>08</span>換一台機器，登入怎麼消失了？</h3>
+    <p><strong>起點</strong>　若登入資訊只在第一台主機，第二台不一定能識別同一個使用者。固定把使用者導回第一台能暫時維持體驗，也會增加移除機器的難度。</p>
+<p><strong>實作</strong>　使用內建起始架構 「08 兩座各自獨立的狀態庫」。讓兩台 App Server 共用同一個 NoSQL 節點，移除另一個獨立狀態庫。保持主機在線，交卷時會逐台模擬停機。另推演第一次登入在 A、下一次讀取在 B 的過程。</p>
+<p><strong>驗收</strong>　兩台都有到同一儲存節點的路徑。每次只停一台時仍成功 800 req/s。說明無狀態 Web 層如何幫助增減主機，以及共享儲存的新風險。畫布驗證可達性，不驗證真實登入狀態。</p>
+<div class="file"><a href="data:application/json;base64,ewogICJ2ZXJzaW9uIjogMSwKICAibmFtZSI6ICIwOCDCtyDnmbvlhaXni4DmhYvmlL7lnKjlk6roo6EiLAogICJzY2VuYXJpbyI6ICJjdXN0b20iLAogICJub2RlcyI6IFsKICAgIHsKICAgICAgImlkIjogIm4wIiwKICAgICAgIm5hbWUiOiAiQ2xpZW50IiwKICAgICAgImtpbmQiOiAiY2xpZW50IiwKICAgICAgIngiOiAtMzc1LAogICAgICAieSI6IDAsCiAgICAgICJjYXBhY2l0eSI6IDMwMDAwLAogICAgICAibGF0ZW5jeSI6IDEsCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAibjEiLAogICAgICAibmFtZSI6ICJMb2FkIEJhbGFuY2VyIiwKICAgICAgImtpbmQiOiAibGIiLAogICAgICAieCI6IC0xMjUsCiAgICAgICJ5IjogMCwKICAgICAgImNhcGFjaXR5IjogNjAwMCwKICAgICAgImxhdGVuY3kiOiAyLAogICAgICAiaGl0IjogODAsCiAgICAgICJidWZmZXIiOiA4MDAwLAogICAgICAiZmFjdG9yIjogMSwKICAgICAgImxpbWl0IjogMzAwMCwKICAgICAgIndlaWdodGVkIjogZmFsc2UsCiAgICAgICJieXBhc3MiOiBmYWxzZSwKICAgICAgImRvd24iOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogIm4yIiwKICAgICAgIm5hbWUiOiAiQXBwIFNlcnZlciBBIiwKICAgICAgImtpbmQiOiAic2VydmVyIiwKICAgICAgIngiOiAxMjUsCiAgICAgICJ5IjogLTExNiwKICAgICAgImNhcGFjaXR5IjogMTAwMCwKICAgICAgImxhdGVuY3kiOiAxMiwKICAgICAgImhpdCI6IDgwLAogICAgICAiYnVmZmVyIjogODAwMCwKICAgICAgImZhY3RvciI6IDEsCiAgICAgICJsaW1pdCI6IDMwMDAsCiAgICAgICJ3ZWlnaHRlZCI6IGZhbHNlLAogICAgICAiYnlwYXNzIjogZmFsc2UsCiAgICAgICJkb3duIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJuMyIsCiAgICAgICJuYW1lIjogIkFwcCBTZXJ2ZXIgQiIsCiAgICAgICJraW5kIjogInNlcnZlciIsCiAgICAgICJ4IjogMTI1LAogICAgICAieSI6IDExNiwKICAgICAgImNhcGFjaXR5IjogMTAwMCwKICAgICAgImxhdGVuY3kiOiAxMiwKICAgICAgImhpdCI6IDgwLAogICAgICAiYnVmZmVyIjogODAwMCwKICAgICAgImZhY3RvciI6IDEsCiAgICAgICJsaW1pdCI6IDMwMDAsCiAgICAgICJ3ZWlnaHRlZCI6IGZhbHNlLAogICAgICAiYnlwYXNzIjogZmFsc2UsCiAgICAgICJkb3duIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJuNCIsCiAgICAgICJuYW1lIjogIlNlc3Npb24gQSIsCiAgICAgICJraW5kIjogIm5vc3FsIiwKICAgICAgIngiOiAzNzUsCiAgICAgICJ5IjogLTExNiwKICAgICAgImNhcGFjaXR5IjogMjAwMCwKICAgICAgImxhdGVuY3kiOiA5LAogICAgICAiaGl0IjogODAsCiAgICAgICJidWZmZXIiOiA4MDAwLAogICAgICAiZmFjdG9yIjogMSwKICAgICAgImxpbWl0IjogMzAwMCwKICAgICAgIndlaWdodGVkIjogZmFsc2UsCiAgICAgICJieXBhc3MiOiBmYWxzZSwKICAgICAgImRvd24iOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogIm41IiwKICAgICAgIm5hbWUiOiAiU2Vzc2lvbiBCIiwKICAgICAgImtpbmQiOiAibm9zcWwiLAogICAgICAieCI6IDM3NSwKICAgICAgInkiOiAxMTYsCiAgICAgICJjYXBhY2l0eSI6IDIwMDAsCiAgICAgICJsYXRlbmN5IjogOSwKICAgICAgImhpdCI6IDgwLAogICAgICAiYnVmZmVyIjogODAwMCwKICAgICAgImZhY3RvciI6IDEsCiAgICAgICJsaW1pdCI6IDMwMDAsCiAgICAgICJ3ZWlnaHRlZCI6IGZhbHNlLAogICAgICAiYnlwYXNzIjogZmFsc2UsCiAgICAgICJkb3duIjogZmFsc2UKICAgIH0KICBdLAogICJlZGdlcyI6IFsKICAgIHsKICAgICAgImZyb20iOiAibjAiLAogICAgICAidG8iOiAibjEiLAogICAgICAiY3V0IjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJmcm9tIjogIm4xIiwKICAgICAgInRvIjogIm4yIiwKICAgICAgImN1dCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiZnJvbSI6ICJuMSIsCiAgICAgICJ0byI6ICJuMyIsCiAgICAgICJjdXQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImZyb20iOiAibjIiLAogICAgICAidG8iOiAibjQiLAogICAgICAiY3V0IjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJmcm9tIjogIm4zIiwKICAgICAgInRvIjogIm41IiwKICAgICAgImN1dCI6IGZhbHNlCiAgICB9CiAgXSwKICAidHJhZmZpYyI6IHsKICAgICJycHMiOiA4MDAsCiAgICAidXNlcnMiOiAyMDAwMCwKICAgICJyZWFkIjogOTAsCiAgICAibmV0d29yayI6IDQsCiAgICAicGF0dGVybiI6ICJzdGVhZHkiLAogICAgInN1cmdlIjogZmFsc2UsCiAgICAic3Bpa2UiOiBmYWxzZQogIH0KfQo=" download="08-session.json"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 14v3h14v-3"/></svg>下載第 08 課起始檔</a><code>08-session.json</code></div>
+    <details><summary>第 08 課解說與追問</summary><div class="answer"><p><strong>參考解法</strong>　刪掉 Session B，把 App Server B 也接到 Session A。完成後兩台伺服器都能查詢同一份登入資料。正常時各接 400，輪流停一台後另一台接 800，保持 0% 錯誤。若唯一的共享儲存停機，這張圖會全部失敗。</p>
+<p><strong>追問</strong>　設想 A 登入時建立一筆登入狀態，把識別碼回傳給瀏覽器。下一次請求由 B 處理，B 用同一識別碼到共享儲存查詢。移除任一應用主機不用搬走它的登入狀態。改線前後成功量都可以是 800，需另外用真實的登入與登出測試驗證狀態正確。</p>
+</div></details></article><article id="lesson-09"><div class="ref"><span>內建第 9 課</span>PDF 23–24，圖 1-15、1-16</div>
+    <h3><span>09</span>整個機房無法服務時</h3>
+    <p><strong>起點</strong>　兩地使用者平時就近存取。可以用依地區回覆不同入口的 DNS 做導流，但其他地區還要有足夠容量和需要的資料。</p>
+<p><strong>實作</strong>　使用內建起始架構 「09 雙區流量切換」。兩個 Client 代表兩群使用者。先關閉 B 區入口和主機，記錄變化。將 B 區 Client 的舊連線移除並改接 A 區入口，禁止提高主機容量。</p>
+<p><strong>驗收</strong>　故障後能恢復全部 1,000 req/s。舉出切換後可能讀不到最新書籤的原因，列出資料同步、跨區測試和部署版本一致性的檢查。手動改線只代表導流結果，沒有模擬 GeoDNS 的判斷、DNS 快取或跨區同步。</p>
+<div class="file"><a href="data:application/json;base64,ewogICJ2ZXJzaW9uIjogMSwKICAibmFtZSI6ICIwOSDCtyDpm5nljYDmtYHph4/liIfmj5siLAogICJzY2VuYXJpbyI6ICJjdXN0b20iLAogICJub2RlcyI6IFsKICAgIHsKICAgICAgImlkIjogIm4wIiwKICAgICAgIm5hbWUiOiAiQ2xpZW50IEEiLAogICAgICAia2luZCI6ICJjbGllbnQiLAogICAgICAieCI6IC0yNzAsCiAgICAgICJ5IjogLTExOCwKICAgICAgImNhcGFjaXR5IjogMzAwMDAsCiAgICAgICJsYXRlbmN5IjogMSwKICAgICAgImhpdCI6IDgwLAogICAgICAiYnVmZmVyIjogODAwMCwKICAgICAgImZhY3RvciI6IDEsCiAgICAgICJsaW1pdCI6IDMwMDAsCiAgICAgICJ3ZWlnaHRlZCI6IGZhbHNlLAogICAgICAiYnlwYXNzIjogZmFsc2UsCiAgICAgICJkb3duIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJuMSIsCiAgICAgICJuYW1lIjogIuWFpeWPoyBBIiwKICAgICAgImtpbmQiOiAibGIiLAogICAgICAieCI6IDAsCiAgICAgICJ5IjogLTExOCwKICAgICAgImNhcGFjaXR5IjogNjAwMCwKICAgICAgImxhdGVuY3kiOiAyLAogICAgICAiaGl0IjogODAsCiAgICAgICJidWZmZXIiOiA4MDAwLAogICAgICAiZmFjdG9yIjogMSwKICAgICAgImxpbWl0IjogMzAwMCwKICAgICAgIndlaWdodGVkIjogZmFsc2UsCiAgICAgICJieXBhc3MiOiBmYWxzZSwKICAgICAgImRvd24iOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogIm4yIiwKICAgICAgIm5hbWUiOiAiQXBwIFNlcnZlciBBIiwKICAgICAgImtpbmQiOiAic2VydmVyIiwKICAgICAgIngiOiAyNzAsCiAgICAgICJ5IjogLTExOCwKICAgICAgImNhcGFjaXR5IjogMTI1MCwKICAgICAgImxhdGVuY3kiOiAxMiwKICAgICAgImhpdCI6IDgwLAogICAgICAiYnVmZmVyIjogODAwMCwKICAgICAgImZhY3RvciI6IDEsCiAgICAgICJsaW1pdCI6IDMwMDAsCiAgICAgICJ3ZWlnaHRlZCI6IGZhbHNlLAogICAgICAiYnlwYXNzIjogZmFsc2UsCiAgICAgICJkb3duIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJuMyIsCiAgICAgICJuYW1lIjogIkNsaWVudCBCIiwKICAgICAgImtpbmQiOiAiY2xpZW50IiwKICAgICAgIngiOiAtMjcwLAogICAgICAieSI6IDExOCwKICAgICAgImNhcGFjaXR5IjogMzAwMDAsCiAgICAgICJsYXRlbmN5IjogMSwKICAgICAgImhpdCI6IDgwLAogICAgICAiYnVmZmVyIjogODAwMCwKICAgICAgImZhY3RvciI6IDEsCiAgICAgICJsaW1pdCI6IDMwMDAsCiAgICAgICJ3ZWlnaHRlZCI6IGZhbHNlLAogICAgICAiYnlwYXNzIjogZmFsc2UsCiAgICAgICJkb3duIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJuNCIsCiAgICAgICJuYW1lIjogIuWFpeWPoyBCIiwKICAgICAgImtpbmQiOiAibGIiLAogICAgICAieCI6IDAsCiAgICAgICJ5IjogMTE4LAogICAgICAiY2FwYWNpdHkiOiA2MDAwLAogICAgICAibGF0ZW5jeSI6IDIsCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAibjUiLAogICAgICAibmFtZSI6ICJBcHAgU2VydmVyIEIiLAogICAgICAia2luZCI6ICJzZXJ2ZXIiLAogICAgICAieCI6IDI3MCwKICAgICAgInkiOiAxMTgsCiAgICAgICJjYXBhY2l0eSI6IDEyNTAsCiAgICAgICJsYXRlbmN5IjogMTIsCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9CiAgXSwKICAiZWRnZXMiOiBbCiAgICB7CiAgICAgICJmcm9tIjogIm4wIiwKICAgICAgInRvIjogIm4xIiwKICAgICAgImN1dCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiZnJvbSI6ICJuMSIsCiAgICAgICJ0byI6ICJuMiIsCiAgICAgICJjdXQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImZyb20iOiAibjMiLAogICAgICAidG8iOiAibjQiLAogICAgICAiY3V0IjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJmcm9tIjogIm40IiwKICAgICAgInRvIjogIm41IiwKICAgICAgImN1dCI6IGZhbHNlCiAgICB9CiAgXSwKICAidHJhZmZpYyI6IHsKICAgICJycHMiOiAxMDAwLAogICAgInVzZXJzIjogMjAwMDAsCiAgICAicmVhZCI6IDkwLAogICAgIm5ldHdvcmsiOiA0LAogICAgInBhdHRlcm4iOiAic3RlYWR5IiwKICAgICJzdXJnZSI6IGZhbHNlLAogICAgInNwaWtlIjogZmFsc2UKICB9Cn0K" download="09-regions.json"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 14v3h14v-3"/></svg>下載第 09 課起始檔</a><code>09-regions.json</code></div>
+    <details><summary>第 09 課解說與追問</summary><div class="answer"><p><strong>參考解法</strong>　兩個 Client 平分總需求，各送 500。B 區入口、主機一起離線後剩 500 成功。刪除 Client B → 入口 B，改接入口 A，保持 B 區離線。A 區主機接到 1,000，使用 1,000 ÷ 1,250 = 80%，錯誤率歸零。</p>
+<p><strong>追問</strong>　若使用者仍快取舊入口的位址，切換可能要等記錄過期。若跨區資料同步較慢，A 區可能缺少剛寫入 B 區的書籤。演練應檢查兩區版本與設定、同步進度、故障後容量、實際讀寫與回切。手動改線只驗證切換完成後的容量。</p>
+</div></details></article><div class="unit"><span>單元四</span><h2>尖峰、維運與資料成長</h2><p>重播尖峰，找出誤導指標，再用一份故障測試報告完成結業挑戰。</p></div><article id="lesson-10"><div class="ref"><span>內建第 10 課</span>PDF 25，圖 1-17、1-18</div>
+    <h3><span>10</span>匯入一批書籤，縮圖可以稍後完成嗎？</h3>
+    <p><strong>起點</strong>　前台發出工作，Message Queue 暫存，Worker 在背景完成。使用者看到「已接收」時，縮圖可能尚未完成。</p>
+<p><strong>實作</strong>　內建第 10 課「讓縮圖工作排隊」。這題把發送工作的一端簡化為 Client。前四秒每秒輸入 900 件，接著四秒每秒 300 件，消費能力固定每秒 600 件。先畫出逐秒積壓再交卷。</p>
+<p><strong>驗收</strong>　八秒完成 4,800 件且無丟棄，說出最低緩衝量。推演若長期每秒都來 900 件，何時應該增加 Worker。不要把接受工作算作完成。</p>
+
+    <details><summary>第 10 課解說與追問</summary><div class="answer"><p><strong>參考解法</strong>　Client → Message Queue → Worker。每秒最多完成 600，佇列派送能力至少 600，緩衝至少 <strong>1,200 件</strong>。按秒扣除已完成件數即可得到下表。</p>
+<div class="table" tabindex="0" role="region" aria-label="表格，可橫向捲動"><table>
+<thead>
+<tr>
+<th>秒數</th>
+<th style="text-align:right">1</th>
+<th style="text-align:right">2</th>
+<th style="text-align:right">3</th>
+<th style="text-align:right">4</th>
+<th style="text-align:right">5</th>
+<th style="text-align:right">6</th>
+<th style="text-align:right">7</th>
+<th style="text-align:right">8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新工作</td>
+<td style="text-align:right">900</td>
+<td style="text-align:right">900</td>
+<td style="text-align:right">900</td>
+<td style="text-align:right">900</td>
+<td style="text-align:right">300</td>
+<td style="text-align:right">300</td>
+<td style="text-align:right">300</td>
+<td style="text-align:right">300</td>
+</tr>
+<tr>
+<td>完成</td>
+<td style="text-align:right">600</td>
+<td style="text-align:right">600</td>
+<td style="text-align:right">600</td>
+<td style="text-align:right">600</td>
+<td style="text-align:right">600</td>
+<td style="text-align:right">600</td>
+<td style="text-align:right">600</td>
+<td style="text-align:right">600</td>
+</tr>
+<tr>
+<td>秒末積壓</td>
+<td style="text-align:right">300</td>
+<td style="text-align:right">600</td>
+<td style="text-align:right">900</td>
+<td style="text-align:right">1,200</td>
+<td style="text-align:right">900</td>
+<td style="text-align:right">600</td>
+<td style="text-align:right">300</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>追問</strong>　八秒總共完成 4,800 件。若每秒持續進來 900 件，最低緩衝第四秒就滿了，第五秒開始丟件。要在工作等待時間超出目標前提高消費能力，並確認下游也能承受新增的工作。</p>
+</div></details></article><article id="lesson-11"><div class="ref"><span>內建第 11 課</span>PDF 26–27，圖 1-19</div>
+    <h3><span>11</span>延遲變低，服務真的改善了嗎？</h3>
+    <p><strong>起點</strong>　指標指出何時出問題，日誌協助追查哪條路徑失敗，自動檢查能讓錯誤更早被發現。P95 是把延遲從短排到長，排到第 95 百分位時的數值。業務最在意的是使用者能否成功儲存和打開書籤。</p>
+<p><strong>實作</strong>　使用內建起始架構 「11 故障診斷」。記錄基準，停掉 SQL，再看 P95、錯誤率和成功量。寫下要搜尋的日誌欄位、一個主機指標、一個服務指標、一個業務指標和一條部署中止規則。</p>
+<p><strong>驗收</strong>　用至少兩個實測數字解釋判斷。說出 P95 統計排除了哪些請求。日誌與部署規則請寫成提案，這份模擬器不會替你實作日誌平台或發布流水線。</p>
+<div class="file"><a href="data:application/json;base64,ewogICJ2ZXJzaW9uIjogMSwKICAibmFtZSI6ICIxMSDCtyDlu7bpgbLkuIvpmY3nmoTkuovmlYUiLAogICJzY2VuYXJpbyI6ICJjdXN0b20iLAogICJub2RlcyI6IFsKICAgIHsKICAgICAgImlkIjogIm4wIiwKICAgICAgIm5hbWUiOiAiQ2xpZW50IiwKICAgICAgImtpbmQiOiAiY2xpZW50IiwKICAgICAgIngiOiAtNDQ0LAogICAgICAieSI6IDAsCiAgICAgICJjYXBhY2l0eSI6IDMwMDAwLAogICAgICAibGF0ZW5jeSI6IDEsCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAibjEiLAogICAgICAibmFtZSI6ICJMb2FkIEJhbGFuY2VyIiwKICAgICAgImtpbmQiOiAibGIiLAogICAgICAieCI6IC0yMjIsCiAgICAgICJ5IjogMCwKICAgICAgImNhcGFjaXR5IjogNjAwMCwKICAgICAgImxhdGVuY3kiOiAyLAogICAgICAiaGl0IjogODAsCiAgICAgICJidWZmZXIiOiA4MDAwLAogICAgICAiZmFjdG9yIjogMSwKICAgICAgImxpbWl0IjogMzAwMCwKICAgICAgIndlaWdodGVkIjogZmFsc2UsCiAgICAgICJieXBhc3MiOiBmYWxzZSwKICAgICAgImRvd24iOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogIm4yIiwKICAgICAgIm5hbWUiOiAiQXBwIFNlcnZlciAwMSIsCiAgICAgICJraW5kIjogInNlcnZlciIsCiAgICAgICJ4IjogMCwKICAgICAgInkiOiAtMTI0LAogICAgICAiY2FwYWNpdHkiOiAxMDAwLAogICAgICAibGF0ZW5jeSI6IDEyLAogICAgICAiaGl0IjogODAsCiAgICAgICJidWZmZXIiOiA4MDAwLAogICAgICAiZmFjdG9yIjogMSwKICAgICAgImxpbWl0IjogMzAwMCwKICAgICAgIndlaWdodGVkIjogZmFsc2UsCiAgICAgICJieXBhc3MiOiBmYWxzZSwKICAgICAgImRvd24iOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogIm4zIiwKICAgICAgIm5hbWUiOiAiQXBwIFNlcnZlciAwMiIsCiAgICAgICJraW5kIjogInNlcnZlciIsCiAgICAgICJ4IjogMCwKICAgICAgInkiOiAxMjQsCiAgICAgICJjYXBhY2l0eSI6IDEwMDAsCiAgICAgICJsYXRlbmN5IjogMTIsCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAibjQiLAogICAgICAibmFtZSI6ICJDYWNoZSIsCiAgICAgICJraW5kIjogImNhY2hlIiwKICAgICAgIngiOiAyMjIsCiAgICAgICJ5IjogMCwKICAgICAgImNhcGFjaXR5IjogNTAwMCwKICAgICAgImxhdGVuY3kiOiAyLAogICAgICAiaGl0IjogODAsCiAgICAgICJidWZmZXIiOiA4MDAwLAogICAgICAiZmFjdG9yIjogMSwKICAgICAgImxpbWl0IjogMzAwMCwKICAgICAgIndlaWdodGVkIjogZmFsc2UsCiAgICAgICJieXBhc3MiOiBmYWxzZSwKICAgICAgImRvd24iOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogIm41IiwKICAgICAgIm5hbWUiOiAiU1FMIERhdGFiYXNlIiwKICAgICAgImtpbmQiOiAic3FsIiwKICAgICAgIngiOiA0NDQsCiAgICAgICJ5IjogMCwKICAgICAgImNhcGFjaXR5IjogODAwLAogICAgICAibGF0ZW5jeSI6IDE2LAogICAgICAiaGl0IjogODAsCiAgICAgICJidWZmZXIiOiA4MDAwLAogICAgICAiZmFjdG9yIjogMiwKICAgICAgImxpbWl0IjogMzAwMCwKICAgICAgIndlaWdodGVkIjogZmFsc2UsCiAgICAgICJieXBhc3MiOiBmYWxzZSwKICAgICAgImRvd24iOiBmYWxzZQogICAgfQogIF0sCiAgImVkZ2VzIjogWwogICAgewogICAgICAiZnJvbSI6ICJuMCIsCiAgICAgICJ0byI6ICJuMSIsCiAgICAgICJjdXQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImZyb20iOiAibjEiLAogICAgICAidG8iOiAibjIiLAogICAgICAiY3V0IjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJmcm9tIjogIm4xIiwKICAgICAgInRvIjogIm4zIiwKICAgICAgImN1dCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiZnJvbSI6ICJuMiIsCiAgICAgICJ0byI6ICJuNCIsCiAgICAgICJjdXQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImZyb20iOiAibjMiLAogICAgICAidG8iOiAibjQiLAogICAgICAiY3V0IjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJmcm9tIjogIm40IiwKICAgICAgInRvIjogIm41IiwKICAgICAgImN1dCI6IGZhbHNlCiAgICB9CiAgXSwKICAidHJhZmZpYyI6IHsKICAgICJycHMiOiAxMjAwLAogICAgInVzZXJzIjogNTAwLAogICAgInJlYWQiOiA5MCwKICAgICJuZXR3b3JrIjogNCwKICAgICJwYXR0ZXJuIjogInN0ZWFkeSIsCiAgICAic3VyZ2UiOiBmYWxzZSwKICAgICJzcGlrZSI6IGZhbHNlCiAgfQp9Cg==" download="11-incident.json"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 14v3h14v-3"/></svg>下載第 11 課起始檔</a><code>11-incident.json</code></div>
+    <details><summary>第 11 課解說與追問</summary><div class="answer"><p><strong>畫布結果</strong>　健康時成功 1,200 req/s、P95 約 82.1 ms、錯誤率 0%。停掉 SQL 後只剩 1,200 × 0.9 × 0.8 = 864 次快取命中能成功。216 次讀取與 120 次寫入失敗。P95 降到 34.3 ms，錯誤率卻升至 <strong>28%</strong>。計算延遲時已失去較慢的回源樣本。</p>
+<p><strong>追問</strong>　日誌記錄請求識別碼、操作類型、是否命中、下游錯誤碼和部署版本，避免記錄私人網址。主機可看 CPU，服務看分路徑錯誤率，業務看收藏成功比例。舉例來說，測試環境先驗證「新增後可讀回」，小批發布若連續兩分鐘寫入成功率低於 99%，停止擴大部署並調查。門檻和時間窗是本課示例，不能由一秒的圖直接推定。</p>
+</div></details></article><article id="lesson-12"><div class="ref"><span>內建第 12 課</span>PDF 28–29，圖 1-20 至 1-22</div>
+    <h3><span>12</span>資料庫也能水平擴充嗎？</h3>
+    <p><strong>起點</strong>　副本保存同一批資料，分片把不同資料分到不同位置。單機升級有成本和上限，分片則需要決定每筆資料屬於哪一片。</p>
+<p><strong>實作</strong>　使用內建起始架構 「12 單片容量上限」。每秒 2,400 次請求，每片容量上限 800。只調整 NoSQL 的「分片數」，找出不丟棄且資料層使用率不超過 75% 的最小整數。再把使用者編號 17、18、19、20 分別除以達標的片數，用餘數當作分片編號。例如 7 除以 3 餘 1，就會放在第 1 片。</p>
+<p><strong>驗收</strong>　記錄一片、三片與達標時的結果。解釋三片為何只能剛好吃下全部需求。此處借用 NoSQL 的線性容量參數示範，關聯式資料庫也可分片。</p>
+<div class="file"><a href="data:application/json;base64,ewogICJ2ZXJzaW9uIjogMSwKICAibmFtZSI6ICIxMiDCtyDllq7niYflrrnph4/kuIrpmZAiLAogICJzY2VuYXJpbyI6ICJjdXN0b20iLAogICJub2RlcyI6IFsKICAgIHsKICAgICAgImlkIjogIm4wIiwKICAgICAgIm5hbWUiOiAiQ2xpZW50IiwKICAgICAgImtpbmQiOiAiY2xpZW50IiwKICAgICAgIngiOiAtMjcwLAogICAgICAieSI6IDAsCiAgICAgICJjYXBhY2l0eSI6IDMwMDAwLAogICAgICAibGF0ZW5jeSI6IDEsCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAibjEiLAogICAgICAibmFtZSI6ICJBcHAgU2VydmVyIiwKICAgICAgImtpbmQiOiAic2VydmVyIiwKICAgICAgIngiOiAwLAogICAgICAieSI6IDAsCiAgICAgICJjYXBhY2l0eSI6IDQwMDAsCiAgICAgICJsYXRlbmN5IjogMTIsCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAibjIiLAogICAgICAibmFtZSI6ICJOb1NRTCBEYXRhYmFzZSIsCiAgICAgICJraW5kIjogIm5vc3FsIiwKICAgICAgIngiOiAyNzAsCiAgICAgICJ5IjogMCwKICAgICAgImNhcGFjaXR5IjogODAwLAogICAgICAibGF0ZW5jeSI6IDksCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9CiAgXSwKICAiZWRnZXMiOiBbCiAgICB7CiAgICAgICJmcm9tIjogIm4wIiwKICAgICAgInRvIjogIm4xIiwKICAgICAgImN1dCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiZnJvbSI6ICJuMSIsCiAgICAgICJ0byI6ICJuMiIsCiAgICAgICJjdXQiOiBmYWxzZQogICAgfQogIF0sCiAgInRyYWZmaWMiOiB7CiAgICAicnBzIjogMjQwMCwKICAgICJ1c2VycyI6IDIwMDAwLAogICAgInJlYWQiOiA5MCwKICAgICJuZXR3b3JrIjogNCwKICAgICJwYXR0ZXJuIjogInN0ZWFkeSIsCiAgICAic3VyZ2UiOiBmYWxzZSwKICAgICJzcGlrZSI6IGZhbHNlCiAgfQp9Cg==" download="12-sharding.json"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 14v3h14v-3"/></svg>下載第 12 課起始檔</a><code>12-sharding.json</code></div>
+    <details><summary>第 12 課解說與追問</summary><div class="answer"><p><strong>參考解法</strong>　一片每秒成功 800、丟棄 1,600。三片容量 2,400，沒有丟棄但已滿載。每片只使用 75% 時可接 600，至少需要 <strong>四片</strong>。使用者編號除以 4 的餘數決定位置，17、18、19、20 依序放在第 1、2、3、0 片。</p>
+<p><strong>追問</strong>　增加讀取副本可分攤讀取，但每份副本仍要套用相同寫入。分片改變資料歸屬。這裡的容量計算假設流量均勻，接下來請刻意破壞這個假設。</p>
+</div></details></article><article id="lesson-13"><div class="ref"><span>內建第 13 課</span>PDF 29–31，圖 1-22、1-23</div>
+    <h3><span>13</span>總容量很夠，為什麼一片爆滿？</h3>
+    <p><strong>起點</strong>　沿用上一題的四片配置。每片容量 800，按使用者編號除以 4 的餘數選片。若流量偏向少數帳號，整體使用率會掩蓋局部過載。</p>
+<p><strong>推演</strong>　帳號 100、104、108、112 每個每秒各有 450 次請求，101、102、103 各有 200 次。在分片板將七個帳號分到四個分片，觀察各片的加總與丟棄量。再回答如果單一帳號每秒就有 900 次，單純增加片數有何限制。</p>
+<p><strong>驗收</strong>　算出各片需求和可能丟棄量，提出能改善分布的鍵，說明搬移資料、跨片查詢或資料重複的其中一個代價。不要把上一題平均使用率當成這題實測結果。</p>
+
+    <details><summary>第 13 課解說與追問</summary><div class="answer"><p><strong>分片實驗</strong>　100、104、108、112 除以 4 的餘數都是 0。各片每秒收到 <strong>1,800、200、200、200</strong>。第 0 片只能處理 800，若不能排隊或改道，就有 1,000 次失敗，整體僅成功 1,400。把總需求 2,400 除以總容量 3,200 得到的 75% 掩蓋了熱點。</p>
+<p><strong>追問</strong>　可評估改按書籤 ID 的雜湊值分片，讓同一人的不同收藏分散，但列出某人的全部書籤可能需要跨片查詢。額外保存按使用者排列的索引可以加快讀取，也要付出同步與修復成本。單一鍵每秒需要 900 次時，只增加片數仍會超過單片 800。</p>
+<p><strong>延伸</strong>　片數改變時，直接改除數會搬動許多鍵。先規劃新舊位置對照、回填、比對與切換，保留可回復的舊路徑。若只有少數熱門讀取，可優先評估快取。</p>
+</div></details></article><article id="lesson-14"><div class="ref"><span>內建第 14 課</span>PDF 31–32，圖 1-23 與總結</div>
+    <h3><span>14</span>結業設計審查：百萬帳號的書籤服務</h3>
+    <p>團隊有一百萬個註冊帳號。題目假設尖峰同時活躍 1.2%，每位活躍使用者平均每 6 秒查詢或更新一次。先算出每秒需求，再開始畫。這是一組教學假設，不能直接把帳號數當成每秒請求數。</p>
+<ol>
+<li>使用內建起始架構 「14 結業起始架構」。保留一個 Client、一個負載平衡器、一個 SQL，使用最多四台 App Server 和一個共享 Cache。所有請求由同一入口分流到應用層，之後才查快取。未命中與寫入都要到 SQL。只改節點與接線、快取命中率。每台伺服器容量 1,000，SQL 容量 800，寫入成本為 2。讀取 90%，快取命中率最高 90%。</li>
+<li>分別測試正常與任一台 App Server 停機，故障間要復原。每次都要完成全部請求，最高負載不超過 80%。找出最少主機數和最低整數命中率。說明原始瓶頸與改善後的限制。</li>
+<li>另外停掉 Cache 或 SQL，標出哪些請求會失敗。這是風險診斷，不要求這張縮小的圖能承受所有故障。</li>
+<li>提交一張補充設計圖，標出靜態縮圖、製作縮圖的工作、共用登入資料和跨區切換。說明如何複寫及分片、要監控什麼、哪個改動可以延後。每個設計都要有觸發它的需求。</li>
+</ol>
+<p><strong>評量</strong>　交付可重新載入的 JSON、基準與故障數據表、補充設計圖，以及兩分鐘的口頭說明。建議評分表在<a href="#score">講師指南</a>。評量不要求把所有元件串在同一條路徑。</p>
+<div class="file"><a href="data:application/json;base64,ewogICJ2ZXJzaW9uIjogMSwKICAibmFtZSI6ICIxNCDCtyDnmb7okKzluLPomZ/nmoTmm7jnsaTmnI3li5kiLAogICJzY2VuYXJpbyI6ICJjdXN0b20iLAogICJub2RlcyI6IFsKICAgIHsKICAgICAgImlkIjogIm4wIiwKICAgICAgIm5hbWUiOiAiQ2xpZW50IiwKICAgICAgImtpbmQiOiAiY2xpZW50IiwKICAgICAgIngiOiAtNDQ0LAogICAgICAieSI6IDAsCiAgICAgICJjYXBhY2l0eSI6IDMwMDAwLAogICAgICAibGF0ZW5jeSI6IDEsCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAibjEiLAogICAgICAibmFtZSI6ICJMb2FkIEJhbGFuY2VyIiwKICAgICAgImtpbmQiOiAibGIiLAogICAgICAieCI6IC0yMjIsCiAgICAgICJ5IjogMCwKICAgICAgImNhcGFjaXR5IjogNjAwMCwKICAgICAgImxhdGVuY3kiOiAyLAogICAgICAiaGl0IjogODAsCiAgICAgICJidWZmZXIiOiA4MDAwLAogICAgICAiZmFjdG9yIjogMSwKICAgICAgImxpbWl0IjogMzAwMCwKICAgICAgIndlaWdodGVkIjogZmFsc2UsCiAgICAgICJieXBhc3MiOiBmYWxzZSwKICAgICAgImRvd24iOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogIm4yIiwKICAgICAgIm5hbWUiOiAiQXBwIFNlcnZlciBBIiwKICAgICAgImtpbmQiOiAic2VydmVyIiwKICAgICAgIngiOiAwLAogICAgICAieSI6IC0xMjAsCiAgICAgICJjYXBhY2l0eSI6IDEwMDAsCiAgICAgICJsYXRlbmN5IjogMTIsCiAgICAgICJoaXQiOiA4MCwKICAgICAgImJ1ZmZlciI6IDgwMDAsCiAgICAgICJmYWN0b3IiOiAxLAogICAgICAibGltaXQiOiAzMDAwLAogICAgICAid2VpZ2h0ZWQiOiBmYWxzZSwKICAgICAgImJ5cGFzcyI6IGZhbHNlLAogICAgICAiZG93biI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAibjMiLAogICAgICAibmFtZSI6ICJBcHAgU2VydmVyIEIiLAogICAgICAia2luZCI6ICJzZXJ2ZXIiLAogICAgICAieCI6IDAsCiAgICAgICJ5IjogMTIwLAogICAgICAiY2FwYWNpdHkiOiAxMDAwLAogICAgICAibGF0ZW5jeSI6IDEyLAogICAgICAiaGl0IjogODAsCiAgICAgICJidWZmZXIiOiA4MDAwLAogICAgICAiZmFjdG9yIjogMSwKICAgICAgImxpbWl0IjogMzAwMCwKICAgICAgIndlaWdodGVkIjogZmFsc2UsCiAgICAgICJieXBhc3MiOiBmYWxzZSwKICAgICAgImRvd24iOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogIm40IiwKICAgICAgIm5hbWUiOiAiU1FMIERhdGFiYXNlIiwKICAgICAgImtpbmQiOiAic3FsIiwKICAgICAgIngiOiA0NDQsCiAgICAgICJ5IjogMCwKICAgICAgImNhcGFjaXR5IjogODAwLAogICAgICAibGF0ZW5jeSI6IDE2LAogICAgICAiaGl0IjogODAsCiAgICAgICJidWZmZXIiOiA4MDAwLAogICAgICAiZmFjdG9yIjogMiwKICAgICAgImxpbWl0IjogMzAwMCwKICAgICAgIndlaWdodGVkIjogZmFsc2UsCiAgICAgICJieXBhc3MiOiBmYWxzZSwKICAgICAgImRvd24iOiBmYWxzZQogICAgfQogIF0sCiAgImVkZ2VzIjogWwogICAgewogICAgICAiZnJvbSI6ICJuMCIsCiAgICAgICJ0byI6ICJuMSIsCiAgICAgICJjdXQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImZyb20iOiAibjEiLAogICAgICAidG8iOiAibjIiLAogICAgICAiY3V0IjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJmcm9tIjogIm4xIiwKICAgICAgInRvIjogIm4zIiwKICAgICAgImN1dCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiZnJvbSI6ICJuMiIsCiAgICAgICJ0byI6ICJuNCIsCiAgICAgICJjdXQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImZyb20iOiAibjMiLAogICAgICAidG8iOiAibjQiLAogICAgICAiY3V0IjogZmFsc2UKICAgIH0KICBdLAogICJ0cmFmZmljIjogewogICAgInJwcyI6IDIwMDAsCiAgICAidXNlcnMiOiAxMjAwMCwKICAgICJyZWFkIjogOTAsCiAgICAibmV0d29yayI6IDQsCiAgICAicGF0dGVybiI6ICJzdGVhZHkiLAogICAgInN1cmdlIjogZmFsc2UsCiAgICAic3Bpa2UiOiBmYWxzZQogIH0KfQo=" download="14-capstone.json"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 14v3h14v-3"/></svg>下載第 14 課起始檔</a><code>14-capstone.json</code></div>
+    <details><summary>第 14 課解說與追問</summary><div class="answer"><p><strong>需求</strong>　1,000,000 × 1.2% = 12,000 位活躍使用者。12,000 ÷ 6 = <strong>2,000 req/s</strong>，其中 1,800 讀、200 寫。起始 SQL 每秒需要 1,800 + 200 × 2 = 2,200 單位。引擎按比例放行，吞吐量約 2,000 × 800 ÷ 2,200 = 727.27 req/s。</p>
+<p><strong>操作</strong>　先刪除兩台 App Server 直連 SQL 的線。加入一個 Cache，將每台 App Server 接到它，再從 Cache 接 SQL。為 App Server 新增兩個平行副本，檢查每台都從同一個 Load Balancer 進入，且只經共享快取回源。切勿留下能跳過資料層直接結束的應用分支。</p>
+<p><strong>最少主機數</strong>　每台保留 20% 餘裕後最多服務 800 req/s。故障後至少需要三台健康主機，所以要部署 <strong>四台</strong>。正常時各收 500，一台停機後其餘各接約 666.67。只部署三台，故障時剩下兩台都達 100%。</p>
+<p><strong>最低命中率</strong>　SQL 的工作預算為 800 × 0.8 = 640，其中寫入已使用 400，讀取剩 240。所需命中率至少是 1 − 240 ÷ 1,800 ≈ 86.67%。調至 <strong>87%</strong>，SQL 每秒接到 234 讀與 200 寫，工作量為 634，使用率 79.25%。若設 86%，使用率為 81.5%，雖無丟棄仍超過門檻。</p>
+<div class="table" tabindex="0" role="region" aria-label="表格，可橫向捲動"><table>
+<thead>
+<tr>
+<th>獨立測試</th>
+<th style="text-align:right">成功 req/s</th>
+<th style="text-align:right">錯誤率</th>
+<th style="text-align:right">最高負載</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起始兩台，沒有 Cache</td>
+<td style="text-align:right">727.27</td>
+<td style="text-align:right">63.64%</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td>四台，Cache 命中 87%</td>
+<td style="text-align:right">2,000</td>
+<td style="text-align:right">0%</td>
+<td style="text-align:right">79.25%</td>
+</tr>
+<tr>
+<td>輪流停 A、B、C、D，各次相同</td>
+<td style="text-align:right">2,000</td>
+<td style="text-align:right">0%</td>
+<td style="text-align:right">79.25%</td>
+</tr>
+<tr>
+<td>只停 SQL</td>
+<td style="text-align:right">1,566</td>
+<td style="text-align:right">21.70%</td>
+<td style="text-align:right">50%</td>
+</tr>
+<tr>
+<td>只停 Cache，關閉繞過</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">50%</td>
+</tr>
+<tr>
+<td>只停 Cache，開啟繞過</td>
+<td style="text-align:right">727.27</td>
+<td style="text-align:right">63.64%</td>
+<td style="text-align:right">100%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>補充圖參考</strong>　下載公開圖片走 Client → CDN → Object Storage。產生圖片走應用程式 → 佇列 → Worker → Object Storage。兩地入口背後各自部署無狀態主機，共用登入資料，另畫資料複寫的方向與切換條件。應用主機、共享快取、入口和 SQL 的故障影響不同。優先處理共用單點，若目前寫入量仍低，可以先監測每片負載與資料成長，延後分片。</p>
+<p><strong>兩分鐘回答</strong>　前 20 秒說明負載換算，接著 40 秒走讀路徑與瓶頸，接下來 40 秒比較故障結果，最後 20 秒說明還有哪些風險、什麼情況才值得增加下一層。</p>
+</div></details></article>
+<section id="score"><div class="unit"><span>課後自評</span><h2>結業評分表</h2></div><div class="table" tabindex="0" role="region" aria-label="表格，可橫向捲動"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th style="text-align:right">配分</th>
+<th>檢查方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求與假設</td>
+<td style="text-align:right">10</td>
+<td>活躍人數、請求頻率、讀寫比例均可說明</td>
+</tr>
+<tr>
+<td>正常路徑</td>
+<td style="text-align:right">25</td>
+<td>JSON 可載入，所有請求經應用層，未命中與寫入到 SQL。算出最低命中率，列出基準與改善值</td>
+</tr>
+<tr>
+<td>故障驗收</td>
+<td style="text-align:right">25</td>
+<td>逐台停機與復原，記錄四筆結果。解釋最少台數，另測 SQL 與 Cache</td>
+</tr>
+<tr>
+<td>路徑與資料正確性</td>
+<td style="text-align:right">20</td>
+<td>分開靜態下載與背景工作，說明登入狀態、複寫、分片及跨區切換</td>
+</tr>
+<tr>
+<td>監控與處置</td>
+<td style="text-align:right">10</td>
+<td>提出有時間窗的告警或發布規則，能指出成功樣本的偏差</td>
+</tr>
+<tr>
+<td>設計取捨</td>
+<td style="text-align:right">10</td>
+<td>兩分鐘內說明一項可延後的投資和啟動它的依據</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>通過條件</strong>　建議 80 分以上，且正常和任一台應用主機停機時，都要滿足完整路徑、每秒成功 2,000、零丟棄與最高使用率不超過 80%。只看畫布頂端數字可能漏掉未接資料庫的分支，請檢查每條線。允許符合限制的等效解法。</p>
+<details><summary>延伸練習 · 七個專案追問</summary><div class="answer"><div class="table" tabindex="0" role="region" aria-label="表格，可橫向捲動"><table>
+<thead>
+<tr>
+<th>課次與程式位置</th>
+<th>問題</th>
+<th>應說明的依據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01、02 · <code>src/model.ts</code> 的 <code>topology</code></td>
+<td>可以從 SQL 接回 Client 表示回應嗎？</td>
+<td>圖只表示請求方向，終端儲存不能出邊，循環會使單次拓撲計算無法排序</td>
+</tr>
+<tr>
+<td>03、04 · <code>src/course.ts</code> 的 <code>grade</code></td>
+<td>把需求調低就能過關嗎？</td>
+<td>判題以指定流量重算，備援題另逐台模擬停機</td>
+</tr>
+<tr>
+<td>05 · <code>src/engine.ts</code> 的 <code>step</code></td>
+<td>為何雙 SQL 停一台仍掉一半？</td>
+<td>普通分支均分讀寫，只有負載平衡器和佇列會篩除已失效的直接下游</td>
+</tr>
+<tr>
+<td>06、07 · <code>src/scenarios.ts</code> 的 <code>lessons</code></td>
+<td>縮圖與書籤查詢的回源成本一樣嗎？</td>
+<td>比較影音與短網址兩個情境，前者要考慮物件大小，後者要考慮寫入成本</td>
+</tr>
+<tr>
+<td>08、09 · <code>src/analysis.ts</code> 的 <code>analyze</code></td>
+<td>仍有可達路徑就代表能無損切換嗎？</td>
+<td>結構檢查無法證明健康檢查有生效、容量足夠或資料已同步</td>
+</tr>
+<tr>
+<td>10、11 · <code>src/Tutorial.tsx</code> 的 <code>MetricGuide</code></td>
+<td>為何排隊時錯誤率可以是零，故障時 P95 反而下降？</td>
+<td>尚未完成的工作留在積壓，延遲只統計成功量，需同看丟棄與吞吐量</td>
+</tr>
+<tr>
+<td>12、13 · <code>src/engine.ts</code> 的 <code>capacity</code></td>
+<td>把分片數加倍能消除熱點嗎？</td>
+<td>公式只將單片容量乘以片數，沒有逐鍵分配。需另外核對鍵分布</td>
+</tr>
+</tbody>
+</table></div>
+</div></details></section>
+<footer>依 Alex Xu《System Design Interview – An Insider’s Guide》第二版第一章編排。頁碼為 PDF 頁序，第 5–32 頁為課程內容，第 33 頁為參考資料。書籤案例、參數、題目和評分為本課設計。講義不會保存作答，請將匯入練習的成果另存為 JSON。<a href="#top">回到開頭 ↑</a></footer>
+</main></div>
+<script>
+const jump = document.getElementById('jump')
+jump.onchange = () => {location.hash = jump.value}
+const links = [...document.querySelectorAll('nav a')]
+const sections = links.map(a => document.querySelector(a.hash))
+let current
+function mark() {
+  const target = sections.findLastIndex(section => section.getBoundingClientRect().top < 160)
+  if (target < 0 || current === target) return
+  if (current !== undefined) links[current].removeAttribute('aria-current')
+  current = target
+  const a = links[current], list = a.parentElement
+  jump.value = sections[current].id
+  a.setAttribute('aria-current','location')
+  if (a.offsetTop < list.scrollTop || a.offsetTop + a.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = a.offsetTop - 90
+}
+window.addEventListener('scroll',mark,{passive:true})
+mark()
+</script></body></html>

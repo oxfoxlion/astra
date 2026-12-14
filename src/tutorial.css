@@ -1,0 +1,524 @@
+header .courseEntry, header .courseNav {
+  background: #edf3ff;
+  color: #2350c6;
+  min-height: 36px;
+  font-size: 13px;
+  padding: 0 12px;
+}
+
+.courseCover, .courseProgress, .lessonIndex, .tutorialActions, .gradeActions, .linkTip, .gradeBanner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+dialog:has(.syllabus) {width: min(800px, 94vw)}
+dialog:has(.syllabus) .modalBody {gap: 12px;padding-block: 15px}
+
+.courseCover {
+  justify-content: space-between;
+  background: #f3f7ff radial-gradient(#d6e2fc .9px,transparent .9px) 0 0 / 15px 15px;
+  border: 1px solid #dbe7fd;
+  padding: 8px 18px;
+  border-radius: 12px;
+}
+
+.courseCover h2 {
+  color: #173168;
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.courseCover p {
+  color: #435574;
+}
+
+.courseCover .hardware {
+  width: 72px;
+  flex: none;
+  filter: drop-shadow(0 5px 4px #112e7622);
+}
+
+.courseProgress, .lessonIndex {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--blue);
+}
+
+.courseProgress progress {
+  min-width: 0;
+  height: 7px;
+  appearance: none;
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--mist);
+  flex: 1;
+}
+
+.courseProgress progress::-webkit-progress-bar {background: var(--mist)}
+.courseProgress progress::-webkit-progress-value {background: var(--blue)}
+.courseProgress progress::-moz-progress-bar {background: var(--blue)}
+
+.syllabus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 26px;
+}
+
+.syllabus h3 {
+  color: #31466c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px 8px;
+  margin-bottom: 3px;
+  border-bottom: 1px solid var(--line);
+}
+
+.syllabus h3 small {font-size: 11px;font-variant-numeric: tabular-nums}
+.syllabus button small:has(svg) {display: flex}
+.syllabus .passed small svg {width: 16px;height:16px}
+
+.syllabus button {
+  justify-content: start;
+  text-align: left;
+  gap: 10px;
+  width: 100%;
+  min-height: 41px;
+}
+
+.syllabus small {
+  margin-left: auto;
+  flex: none;
+}
+
+.syllabus button > svg {
+  width: 15px;
+  color: var(--muted);
+}
+
+.lessonNumber {
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--mist);
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 13px;
+  flex: none;
+}
+
+.current .lessonNumber {
+  color: white;
+  background: var(--blue);
+}
+
+.syllabus .current {
+  background: #eef4ff;
+}
+
+.syllabus .current small {color: #234bc4}
+.syllabus .passed small, .passed .lessonNumber {color: #087d63}
+.passed .lessonNumber {background: #ddf9ee}
+.courseNote {font-size: 12px}
+
+.tutorial {
+  display: flex;
+  width: clamp(320px, 25.5vw, 384px);
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: white;
+  flex: none;
+}
+
+.tutorialContent {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 22px;
+}
+
+.lessonIndex {
+  gap: 7px;
+  margin-bottom: 9px;
+}
+
+.lessonIndex svg {
+  width: 19px;
+}
+
+.tutorialContent h2 {
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+
+.explanation p, .brief p, .modalBody .worked {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #41516c;
+}
+
+.explanation h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.worked {
+  border-left: 3px solid #9bb8ff;
+  padding: 8px 12px;
+  background: #f4f7ff;
+  border-radius: 0 7px 7px 0;
+}
+
+.explanation .worked {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.brief {
+  margin: 19px 0 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.brief h3 {
+  color: var(--blue);
+  margin-bottom: 5px;
+}
+
+.brief p {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.partsTitle {
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 8px;
+}
+
+.parts button {
+  min-height: 68px;
+  padding: 6px;
+  gap: 7px;
+  text-align: left;
+  justify-content: start;
+  border: 1px solid var(--border);
+  white-space: normal;
+  cursor: grab;
+  font-size: 13px;
+}
+
+.parts button:hover {border-color: #93b0ee}
+.parts button:active {cursor: grabbing}
+.parts .hardware {width: 40px;height: 40px}
+.parts small {display: block;margin-top: 2px}
+
+.linkTip {
+  margin-top: 15px;
+  align-items: start;
+}
+
+.linkTip svg {
+  color: var(--blue);
+  width: 17px;
+  flex: none;
+}
+
+.tutorialActions {
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.tutorialActions .plain {padding: 0 4px}
+.tutorialActions .primary {margin-left: auto}
+.tutorialActions .reviewTheory {display: none}
+
+.exerciseEmpty {
+  pointer-events: none;
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #f3f7ffd9;
+  width: min(75%, 340px);
+  border: 1.5px dashed #aac1f6;
+  border-radius: 20px;
+  padding: clamp(20px, 5vh, 48px) 8px;
+  text-align: center;
+}
+
+.exerciseEmpty svg {
+  color: var(--blue);
+  width: 46px;
+  height: 46px;
+  stroke-width: 1.4;
+}
+
+.exerciseEmpty strong {
+  font-size: 18px;
+  display: block;
+  margin: 10px 0 8px;
+}
+
+.exerciseEmpty span {color: var(--muted);font-size: 13px}
+.training .tools .explicitConnect {width: 76px;font-size: 13px}
+
+.solution summary {
+  background: var(--mist);
+  font-size: 14px;
+  padding: 10px;
+  color: var(--blue);
+  margin: 0;
+}
+
+.solution summary::after {content: '＋'}
+.solution[open] summary::after {content: '−'}
+.solution p {padding: 12px 8px 0}
+.gradeBanner {padding: 12px 14px;background: #fff6e6;color: #945009;border-radius: 10px}
+.gradeBanner.success {background: #e6faf0;color: #096249}
+.gradeBanner svg {width: 26px;height: 26px}
+.gradeBanner p {color: inherit;margin-top: 2px}
+.gradeActions {justify-content: flex-end}
+.criteria > div {display: flex;align-items: start;gap: 10px;padding: 8px 0}
+.criteria svg {width: 18px;height: 18px;flex: none;color: #c27400}
+.criteria .good {color: #0b956e}
+.criteria p {margin-top: 3px}
+
+@media (max-width: 1150px) {
+  .training .legend {display: none}
+  .training .player {left: auto; right: var(--pad);transform: none}
+  .training .metric {padding: 0 10px}
+}
+
+@media (max-height: 820px) and (min-width:901px) {
+  .tutorialContent {padding: 12px 16px}
+  .tutorialContent .linkTip {margin-top: 6px;gap: 6px}
+  .tutorialContent .linkTip p, .tutorialContent .partsTitle {font-size: 12px}
+  .tutorialContent .parts .hardware {width: 33px;height: 33px}
+  .tutorialContent .parts button {font-size: 12px;gap: 4px}
+  .tutorialContent h2 {margin-bottom: 12px}
+  .tutorialContent p {font-size: 13px}
+  .brief {margin: 12px 0;padding-top: 10px}
+  .parts button {min-height: 56px}
+  .tutorialActions {padding: 9px 14px}
+}
+
+@media (max-width: 900px) {
+  .training {flex-direction: column-reverse}
+  .training .workbench {min-height: 0}
+  .training .tutorial {
+    width: 100%;
+    max-height: 38dvh;
+    border: none;
+    border-top: 1px solid var(--line);
+  }
+  .tutorialContent {flex: auto;min-height: 0;padding: 9px 14px 6px}
+  .tutorialContent .explanation, .linkTip, .partsTitle, .brief h3 {display: none}
+  .lessonIndex, .tutorialContent h2 {display: inline;font-size: 14px;margin-right: 8px}
+  .lessonIndex {font-size: 12px}
+  .lessonIndex svg {display: none}
+  .tutorialActions .reviewTheory {display: inline-flex}
+  .tutorialActions {padding: 7px 12px;gap: 6px}
+  .tutorialActions .plain {font-size: 13px;gap: 4px}
+  .tutorialActions .primary {padding: 0 10px}
+  .brief {border: 0;margin: 4px 0 8px;padding: 0}
+  .brief p {font-weight: 500;font-size: 13px;line-height: 1.45}
+  .parts {display: flex;gap: 5px}
+  .parts button {font-size: 11px;min-height: 44px;flex: 1;justify-content: center;gap: 4px;padding: 3px}
+  .parts .hardware {width: 29px;height: 29px}
+  .parts small {display: none}
+  .training .player {left: 50%;right: auto;transform: translateX(-50%)}
+}
+
+@media (max-width: 670px) {
+  header .courseEntry {padding: 0 7px;gap: 4px;font-size: 12px}
+  header .courseNav {padding: 0 7px;gap: 5px}
+  .courseCover {padding: 10px 12px}
+  .courseCover h2 {font-size: 17px}
+  .courseCover .hardware {width: 66px}
+  .syllabus button {padding: 0 5px;gap: 6px;font-size: 13px}
+  .syllabus small {font-size: 11px}
+  .training .caption strong {font-size: 20px}
+  .training .linkTip {display: none}
+  .training .caption {line-height: 1.2}
+  .training .caption span {line-height: 1.25}
+  .training .connectHint {font-size: 12px;padding: 6px 8px}
+  .training .caption span {font-size: 17px}
+  .training .connectHint {top: 55px;left: auto;right: 12px;transform: none}
+}
+@media (max-width: 415px) {
+  header .courseEntry span {font-size: 0}
+  header .courseEntry span::after {content: '教學';font-size: 12px}
+  .parts button {flex-direction: column;font-size: 10px;gap: 1px}
+}
+@media (max-width: 365px) {
+  header .courseEntry svg {display: none}
+  .tutorialActions .plain svg {display: none}
+}
+@media (max-width: 900px) and (max-height: 540px) and (orientation: landscape) {
+  .training {flex-direction: row}
+  .training .tutorial {width: 260px;max-height: none;border-right: 1px solid var(--line)}
+  .tutorialActions .plain svg, .training .metrics {display: none}
+  .tutorialActions {padding: 4px;gap: 2px}
+  .training .zoom {left: auto;right: 4px;bottom: 60px;flex-direction: column}
+  .training .zoom button:nth-child(2),.training .zoom .divider {display: none}
+}
+
+.terms h3 {color: #20469f}
+.terms h3:not(:first-child) {margin-top: 14px}
+.terms p {margin-top: 4px}
+@media (max-width: 670px) {
+  header .metricGuide {padding: 0;width: 32px}
+  .metricGuide span {display: none}
+}
+@media (max-width: 350px) {
+  .courseNav svg:last-child {display: none}
+  header .plain:has(.lucide-log-out) {padding:0 4px}
+}
+
+.stages {
+  background: var(--mist);
+  display: flex;
+  border-radius: 9px;
+  padding: 3px;
+  margin-bottom: 12px;
+}
+
+.stages button {flex: 1;font-size: 13px}
+.stages button[aria-pressed="true"] {color: var(--blue);background: white;box-shadow: var(--shadow)}
+.quiz {border: 0;padding: 0;margin: 0;min-width: 0}
+.quiz legend {font-weight: 600;padding: 0}
+.quiz label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 7px;
+  border: 1px solid var(--line);
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.quiz input {margin: 0;flex: none}
+.quiz label:has(:checked) {color: #20469f;background: #f4f7ff;border-color: #85aafa}
+
+.shardBoard {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 32px clamp(20px,4vw,72px);
+  display: flex;
+  background: #f7faff radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0 / 18px 18px;
+}
+
+.shardLab {width: 100%;max-width: 870px;margin: auto}
+.shardLab h2 {font-size: 22px}
+.shardTop {display: flex;align-items: center;justify-content: space-between;margin-bottom: 8px;gap: 6px;flex-wrap: wrap}
+.shardTop span {font-size: 14px;color: #234bc4;font-weight: 600}
+.accounts, .shards {display: grid;grid-template-columns: repeat(7,minmax(0,1fr));gap: 10px;margin-top: 24px}
+.accounts button, .shards button {
+  flex-direction: column;
+  min-width: 0;
+  background: white;
+  padding: 14px 6px;
+  gap: 4px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.accounts button {cursor: grab}
+.accounts button[aria-pressed="true"], .shards button.over {
+  background: #edf3ff;
+  border-color: var(--blue);
+  outline: 2px solid var(--blue);
+}
+.accounts strong {font-size: 16px}
+.accounts span {font-size: 13px}
+.shards {grid-template-columns: repeat(2,minmax(0,1fr));gap: 16px}
+.shards button {gap: 8px;align-items: stretch;padding: 16px 22px;text-align: left}
+.shardHead {display: flex;gap: 8px;align-items: center;font-size: 17px}
+.shardHead .hardware {width: 46px;height: 46px}
+.shardLoad {font-weight: 600;font-size: 16px}
+.meter {display: block;height: 7px;background: var(--mist);border-radius: 6px;overflow: hidden}
+.meter i {display: block;height: 100%;background: #11a57e}
+.assigned {color: #465a7d;white-space: normal;min-height: 20px}
+.overload .meter i {background: #e14c5c}
+.overload small,.overload .shardLoad {color: #bb3048}
+.shards button.overload {border-color: #ef9ca6}
+
+@media (min-width: 901px) and (max-height: 790px) {
+  .syllabus button {min-height: 35px}
+  .courseCover .hardware {width: 54px}
+  .courseCover h2 {font-size: 17px;margin-bottom: 2px}
+  dialog:has(.syllabus) .modalBody {gap: 9px;padding-block: 10px}
+}
+
+@media (max-width: 900px) {
+  .stages {margin: 4px 0}
+  .stages button {min-height: 28px}
+  .parts {display: grid;grid-template-columns: repeat(auto-fit, minmax(60px, 1fr))}
+  .parts:has(button:nth-child(5)) button {flex-direction: column;white-space: normal;font-size: 10px;gap: 2px}
+  .parts:has(button:nth-child(5)) button span {overflow-wrap: anywhere}
+  .quiz legend {font-size: 13px}
+  .quiz label {margin-top: 4px;padding: 7px}
+  .shardBoard {padding: 14px}
+  .shardLab h2 {font-size: 17px}
+  .shardTop span,.shardLab p {font-size: 12px}
+  .accounts,.shards {gap: 7px;margin-top: 10px}
+  .accounts button {padding: 5px 2px;gap: 0}
+  .accounts strong,.shardHead,.shardLoad {font-size: 13px}
+  .accounts span,.accounts small,.shards small,.assigned {font-size: 11px}
+  .shardHead .hardware {width: 30px;height: 30px}
+  .shards button {gap: 3px;padding: 7px 10px}
+  .assigned {min-height: 16px}
+}
+@media (max-width: 730px) {
+  .syllabus {grid-template-columns: 1fr}
+  .syllabus button {min-height: 44px}
+  .accounts {grid-template-columns: repeat(4, minmax(0,1fr))}
+  .shardBoard {padding: 10px}
+  .shardLab {margin-block: 0}
+}
+
+.courseEntry small {
+  font-weight: 600;
+  color: #20469f;
+  padding-left: 9px;
+  border-left: 1px solid #c3d3f4;
+}
+.unitJump {display: none}
+@media (max-width: 1120px) {
+  .courseEntry small {display: none}
+}
+@media (max-width: 730px) {
+  .unitJump {
+    position: sticky;
+    top: -1px;
+    z-index: 1;
+    display: flex;
+    gap: 5px;
+    background: white;
+    padding-block: 5px;
+  }
+  .unitJump button {
+    min-width: 0;
+    flex: 1;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: #20469f;
+    background: #edf3ff;
+    min-height: 36px;
+  }
+  .syllabus section,.syllabus button {scroll-margin-top: 48px}
+}

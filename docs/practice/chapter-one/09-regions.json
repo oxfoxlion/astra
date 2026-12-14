@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "name": "09 · 雙區流量切換",
+  "scenario": "custom",
+  "nodes": [
+    {
+      "id": "n0",
+      "name": "Client A",
+      "kind": "client",
+      "x": -270,
+      "y": -118,
+      "capacity": 30000,
+      "latency": 1,
+      "hit": 80,
+      "buffer": 8000,
+      "factor": 1,
+      "limit": 3000,
+      "weighted": false,
+      "bypass": false,
+      "down": false
+    },
+    {
+      "id": "n1",
+      "name": "入口 A",
+      "kind": "lb",
+      "x": 0,
+      "y": -118,
+      "capacity": 6000,
+      "latency": 2,
+      "hit": 80,
+      "buffer": 8000,
+      "factor": 1,
+      "limit": 3000,
+      "weighted": false,
+      "bypass": false,
+      "down": false
+    },
+    {
+      "id": "n2",
+      "name": "App Server A",
+      "kind": "server",
+      "x": 270,
+      "y": -118,
+      "capacity": 1250,
+      "latency": 12,
+      "hit": 80,
+      "buffer": 8000,
+      "factor": 1,
+      "limit": 3000,
+      "weighted": false,
+      "bypass": false,
+      "down": false
+    },
+    {
+      "id": "n3",
+      "name": "Client B",
+      "kind": "client",
+      "x": -270,
+      "y": 118,
+      "capacity": 30000,
+      "latency": 1,
+      "hit": 80,
+      "buffer": 8000,
+      "factor": 1,
+      "limit": 3000,
+      "weighted": false,
+      "bypass": false,
+      "down": false
+    },
+    {
+      "id": "n4",
+      "name": "入口 B",
+      "kind": "lb",
+      "x": 0,
+      "y": 118,
+      "capacity": 6000,
+      "latency": 2,
+      "hit": 80,
+      "buffer": 8000,
+      "factor": 1,
+      "limit": 3000,
+      "weighted": false,
+      "bypass": false,
+      "down": false
+    },
+    {
+      "id": "n5",
+      "name": "App Server B",
+      "kind": "server",
+      "x": 270,
+      "y": 118,
+      "capacity": 1250,
+      "latency": 12,
+      "hit": 80,
+      "buffer": 8000,
+      "factor": 1,
+      "limit": 3000,
+      "weighted": false,
+      "bypass": false,
+      "down": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "n0",
+      "to": "n1",
+      "cut": false
+    },
+    {
+      "from": "n1",
+      "to": "n2",
+      "cut": false
+    },
+    {
+      "from": "n3",
+      "to": "n4",
+      "cut": false
+    },
+    {
+      "from": "n4",
+      "to": "n5",
+      "cut": false
+    }
+  ],
+  "traffic": {
+    "rps": 1000,
+    "users": 20000,
+    "read": 90,
+    "network": 4,
+    "pattern": "steady",
+    "surge": false,
+    "spike": false
+  }
+}
